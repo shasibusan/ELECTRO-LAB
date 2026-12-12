@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mixed Series-Parallel Circuit | ElectroLab</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b20;color:#f3f6ff;font-family:Arial,sans-serif}
+.page{max-width:1150px;margin:auto;padding:25px 18px 55px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+a{color:#00d9ff;text-decoration:none;font-weight:bold}
+h1{font-size:clamp(27px,5vw,42px);margin-bottom:8px}
+.sub,.note{color:#aab7d4;line-height:1.7}
+.panel{background:#111832;border:1px solid #29375c;border-radius:16px;padding:21px;margin-top:20px}
+h2{color:#00d9ff;font-size:21px;margin-top:0}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.control{margin:18px 0}
+.control label{display:flex;justify-content:space-between;align-items:center;gap:10px}
+input[type=range]{width:100%;accent-color:#00d9ff;margin-top:10px}
+input[type=number]{width:105px;background:#080f27;color:white;border:1px solid #40547e;border-radius:8px;padding:8px}
+select{background:#080f27;color:white;border:1px solid #40547e;border-radius:8px;padding:10px;width:100%}
+button{background:#00d9ff;color:#061020;border:0;border-radius:9px;padding:11px 17px;font-weight:bold;cursor:pointer}
+button:hover{background:#a6f3ff}
+.diagram{width:100%;background:#080f27;border-radius:12px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.value{background:#080f27;border:1px solid #29375c;padding:14px;border-radius:10px}
+.value span{display:block;color:#9eaccb;font-size:13px;margin-bottom:8px}
+.value strong{font-size:21px;color:#b6ff4a}
+.equation{background:#080f27;border-radius:10px;padding:15px;line-height:2;margin-top:14px;overflow-wrap:anywhere}
+.tag{color:#b6ff4a;font-weight:bold}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav>
+<a href="index.html">← Analog Laboratory</a>
+<a href="../index.html">ElectroLab Home</a>
+</nav>
+
+<h1>Mixed Series–Parallel Circuit</h1>
+<p class="sub">Explore a circuit containing both series and parallel connections. Observe how current divides, voltage drops across components, and equivalent resistance changes.</p>
+
+<section class="panel">
+<h2>Circuit Configuration</h2>
+<p class="note">R1 is connected in series with a parallel combination of R2 and R3.</p>
+<svg class="diagram" viewBox="0 0 700 390" role="img" aria-label="Mixed circuit with R1 in series with R2 and R3 in parallel">
+<defs>
+<marker id="arrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto">
+<path d="M0 0 L6 3 L0 6" fill="#b6ff4a"/>
+</marker>
+</defs>
+<g stroke="#00d9ff" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M80 80 H160"/>
+<path d="M220 80 H300 V145"/>
+<path d="M300 145 H500 V145"/>
+<path d="M300 145 V280 H500 V280"/>
+<path d="M500 145 V80 H620 V330 H80 V80"/>
+<path d="M500 145 V200 M500 225 V280"/>
+<path d="M300 145 V200 M300 225 V280"/>
+</g>
+<g fill="#15213d" stroke="#b6ff4a" stroke-width="3">
+<rect x="160" y="55" width="60" height="50" rx="5"/>
+<rect x="365" y="120" width="60" height="50" rx="5"/>
+<rect x="365" y="255" width="60" height="50" rx="5"/>
+</g>
+<g fill="#fff" font-size="18" font-weight="bold">
+<text x="190" y="85" text-anchor="middle">R1</text>
+<text x="395" y="150" text-anchor="middle">R2</text>
+<text x="395" y="285" text-anchor="middle">R3</text>
+<text x="45" y="180">DC</text>
+<text x="45" y="205">Supply</text>
+<text x="300" y="115" fill="#b6ff4a" font-size="14">I</text>
+<text x="440" y="115" fill="#b6ff4a" font-size="14">I2</text>
+<text x="440" y="315" fill="#b6ff4a" font-size="14">I3</text>
+</g>
+<g stroke="#00d9ff" stroke-width="3">
+<path d="M80 165 V215 M65 180 H95 M70 195 H90"/>
+</g>
+<g fill="#b6ff4a" font-size="14">
+<text x="255" y="55">Series section</text>
+<text x="510" y="210">Parallel</text>
+<text x="510" y="230">branches</text>
+</g>
+<path d="M250 80 H275" stroke="#b6ff4a" stroke-width="3" marker-end="url(#arrow)"/>
+</svg>
+<p class="note">The total current passes through R1 and then divides into two branch currents. The branch currents recombine after R2 and R3.</p>
+</section>
+
+<div class="layout">
+<section class="panel">
+<h2>Simulation Controls</h2>
+
+<div class="control">
+<label>Supply Voltage (V) <input id="vsN" type="number" min="1" max="24" value="12"></label>
+<input id="vs" type="range" min="1" max="24" value="12">
+</div>
+
+<div class="control">
+<label>Series Resistor R1 (Ω) <input id="r1N" type="number" min="10" max="2200" value="100"></label>
+<input id="r1" type="range" min="10" max="2200" value="100">
+</div>
+
+<div class="control">
+<label>Parallel Resistor R2 (Ω) <input id="r2N" type="number" min="10" max="2200" value="200"></label>
+<input id="r2" type="range" min="10" max="2200" value="200">
+</div>
+
+<div class="control">
+<label>Parallel Resistor R3 (Ω) <input id="r3N" type="number" min="10" max="2200" value="300"></label>
+<input id="r3" type="range" min="10" max="2200" value="300">
+</div>
+
+<button id="reset">Reset Simulation</button>
+</section>
+
+<section class="panel">
+<h2>Live Circuit Results</h2>
+<div class="cards">
+<div class="value"><span>Parallel Equivalent Resistance</span><strong id="rp">—</strong></div>
+<div class="value"><span>Total Equivalent Resistance</span><strong id="rt">—</strong></div>
+<div class="value"><span>Total Current</span><strong id="it">—</strong></div>
+<div class="value"><span>Voltage Across R1</span><strong id="v1">—</strong></div>
+<div class="value"><span>Voltage Across Parallel Network</span><strong id="vp">—</strong></div>
+<div class="value"><span>Total Power</span><strong id="pt">—</strong></div>
+</div>
+</section>
+</div>
+
+<section class="panel">
+<h2>Detailed Calculations</h2>
+<div class="equation" id="calculations"></div>
+</section>
+
+<section class="panel">
+<h2>Current Distribution</h2>
+<div class="cards">
+<div class="value"><span>Current through R1</span><strong id="i1">—</strong></div>
+<div class="value"><span>Current through R2</span><strong id="i2">—</strong></div>
+<div class="value"><span>Current through R3</span><strong id="i3">—</strong></div>
+<div class="value"><span>Power in R1</span><strong id="p1">—</strong></div>
+<div class="value"><span>Power in R2</span><strong id="p2">—</strong></div>
+<div class="value"><span>Power in R3</span><strong id="p3">—</strong></div>
+</div>
+<div class="equation" id="verification"></div>
+</section>
+
+<section class="panel">
+<h2>Concept and Observation</h2>
+<p class="note" id="observation"></p>
+</section>
+
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=3)=>Number(n.toFixed(d)).toString();
+
+function bind(rangeId,numberId,min,max){
+$(rangeId).addEventListener("input",()=>{
+$(numberId).value=$(rangeId).value;
+update();
+});
+$(numberId).addEventListener("change",()=>{
+let n=Number($(numberId).value);
+n=Math.max(min,Math.min(max,Number.isFinite(n)?n:min));
+$(numberId).value=n;
+$(rangeId).value=n;
+update();
+});
+}
+
+bind("vs","vsN",1,24);
+bind("r1","r1N",10,2200);
+bind("r2","r2N",10,2200);
+bind("r3","r3N",10,2200);
+
+function update(){
+const V=Number($("vs").value);
+const R1=Number($("r1").value);
+const R2=Number($("r2").value);
+const R3=Number($("r3").value);
+
+// Step 1: Equivalent resistance of parallel section
+const Rp=(R2*R3)/(R2+R3);
+
+// Step 2: Total equivalent resistance
+const Rt=R1+Rp;
+
+// Step 3: Total circuit current
+const It=V/Rt;
+
+// Step 4: Voltage across series resistor
+const V1=It*R1;
+
+// Step 5: Voltage across parallel section
+const Vp=V-V1;
+
+// Step 6: Individual branch currents
+const I2=Vp/R2;
+const I3=Vp/R3;
+
+// Step 7: Power calculations
+const P1=It*It*R1;
+const P2=I2*I2*R2;
+const P3=I3*I3*R3;
+const Pt=V*It;
+
+$("rp").textContent=fmt(Rp)+" Ω";
+$("rt").textContent=fmt(Rt)+" Ω";
+$("it").textContent=fmt(It*1000,2)+" mA";
+$("v1").textContent=fmt(V1)+" V";
+$("vp").textContent=fmt(Vp)+" V";
+$("pt").textContent=fmt(Pt)+" W";
+
+$("i1").textContent=fmt(It*1000,2)+" mA";
+$("i2").textContent=fmt(I2*1000,2)+" mA";
+$("i3").textContent=fmt(I3*1000,2)+" mA";
+
+$("p1").textContent=fmt(P1,4)+" W";
+$("p2").textContent=fmt(P2,4)+" W";
+$("p3").textContent=fmt(P3,4)+" W";
+
+$("calculations").innerHTML=`
+<strong>Step 1: Calculate parallel equivalent resistance</strong><br>
+1/Rp = 1/R2 + 1/R3<br>
+Rp = (R2 × R3) / (R2 + R3)<br>
+Rp = (${R2} × ${R3}) / (${R2} + ${R3}) = <span class="tag">${fmt(Rp)} Ω</span><br><br>
+
+<strong>Step 2: Calculate total resistance</strong><br>
+Rt = R1 + Rp<br>
+Rt = ${R1} + ${fmt(Rp)} = <span class="tag">${fmt(Rt)} Ω</span><br><br>
+
+<strong>Step 3: Calculate total current</strong><br>
+It = V / Rt<br>
+It = ${V} / ${fmt(Rt)} = <span class="tag">${fmt(It*1000,2)} mA</span><br><br>
+
+<strong>Step 4: Calculate voltage across R1</strong><br>
+V1 = It × R1<br>
+V1 = ${fmt(It,5)} × ${R1} = <span class="tag">${fmt(V1)} V</span><br><br>
+
+<strong>Step 5: Calculate voltage across parallel section</strong><br>
+Vp = V − V1<br>
+Vp = ${V} − ${fmt(V1)} = <span class="tag">${fmt(Vp)} V</span><br><br>
+
+<strong>Step 6: Calculate branch currents</strong><br>
+I2 = Vp / R2 = ${fmt(I2*1000,2)} mA<br>
+I3 = Vp / R3 = ${fmt(I3*1000,2)} mA<br><br>
+
+<strong>Step 7: Calculate power</strong><br>
+P1 = It² × R1 = ${fmt(P1,4)} W<br>
+P2 = I2² × R2 = ${fmt(P2,4)} W<br>
+P3 = I3² × R3 = ${fmt(P3,4)} W<br>
+Total power = V × It = ${fmt(Pt,4)} W
+`;
+
+$("verification").innerHTML=`
+<strong>Kirchhoff's Current Law (KCL)</strong><br>
+It = I2 + I3<br>
+${fmt(It*1000,2)} = ${fmt(I2*1000,2)} + ${fmt(I3*1000,2)} mA<br>
+<strong>Current balance: ${Math.abs(It-I2-I3)<0.000001?"VERIFIED":"CHECK"}</strong><br><br>
+
+<strong>Kirchhoff's Voltage Law (KVL)</strong><br>
+V = V1 + Vp<br>
+${V} = ${fmt(V1)} + ${fmt(Vp)} V<br>
+<strong>Voltage balance: ${Math.abs(V-V1-Vp)<0.000001?"VERIFIED":"CHECK"}</strong>
+`;
+
+$("observation").textContent=
+"R1 is in series with the parallel network. The total current flows through R1, then divides between R2 and R3. Both parallel resistors have the same voltage. Changing R2 or R3 changes the parallel equivalent resistance and the current distribution. The total current equals the sum of the two branch currents.";
+}
+
+$("reset").addEventListener("click",()=>{
+$("vs").value=12;$("vsN").value=12;
+$("r1").value=100;$("r1N").value=100;
+$("r2").value=200;$("r2N").value=200;
+$("r3").value=300;$("r3N").value=300;
+update();
+});
+
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resistors in Parallel | ElectroLab</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080B20;color:#F4F7FF;font-family:Arial,sans-serif}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;background:#10152D;border-bottom:1px solid #29365C;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;color:white;text-decoration:none}
+.logo span{color:#00D9FF}
+.navbar nav{display:flex;gap:20px;flex-wrap:wrap}
+.navbar nav a{color:#C5CEE5;text-decoration:none;font-size:14px}
+.navbar nav a:hover{color:#00D9FF}
+.container{max-width:1150px;margin:auto;padding:30px 20px 70px}
+.heading{text-align:center;margin:25px 0 35px}
+.eyebrow{color:#00D9FF;letter-spacing:3px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(30px,5vw,46px);margin:12px 0;background:linear-gradient(90deg,#00D9FF,#A855F7,#FF4FA3);background-clip:text;-webkit-background-clip:text;color:transparent}
+.subtitle{color:#AAB5D0;line-height:1.6}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:22px}
+.panel{background:linear-gradient(145deg,#151D3B,#10152D);border:1px solid #29365C;border-radius:17px;padding:23px;margin-bottom:22px}
+.panel h2{font-size:20px;margin:0 0 20px}
+.circuit-wrap{background:#090F25;border:1px solid #29365C;border-radius:13px;padding:12px;overflow:hidden}
+svg{width:100%;height:auto;display:block}
+.wire{stroke:#8495B8;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.current-path{stroke:#00D9FF;stroke-width:2.5;stroke-dasharray:8 12;fill:none;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.resistor{fill:#202D50;stroke:#A855F7;stroke-width:2.5;rx:7}
+.component-text{fill:#fff;font-size:13px;font-weight:bold;text-anchor:middle}
+.small-text{fill:#AAB5D0;font-size:11px;text-anchor:middle}
+.battery{stroke:#00D9FF;stroke-width:4;stroke-linecap:round}
+.control{margin:18px 0}
+.control label{display:flex;justify-content:space-between;gap:10px;color:#DCE5FA;font-size:14px;margin-bottom:9px;align-items:center}
+.control input{width:100%;accent-color:#00D9FF}
+input[type=number]{background:#090F25;color:white;border:1px solid #405078;border-radius:8px;padding:10px;width:105px;font-size:14px}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.metric{background:#090F25;border:1px solid #29365C;padding:15px;border-radius:12px}
+.metric span{display:block;color:#9BAAC8;font-size:12px;margin-bottom:8px}
+.metric strong{font-size:21px;color:#00D9FF}
+.metric small{color:#9BAAC8}
+.formula{background:#090F25;border-left:3px solid #A855F7;padding:14px;border-radius:8px;color:#DCE5FA;line-height:1.8;margin:12px 0;overflow-wrap:anywhere}
+.explanation{color:#B6C2DE;font-size:14px;line-height:1.7}
+.status{color:#B6FF4A;font-weight:bold;line-height:1.6}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:380px}
+th,td{text-align:center;padding:12px;border-bottom:1px solid #29365C;font-size:13px}
+th{color:#00D9FF}
+td{color:#DCE5FA}
+footer{text-align:center;padding:22px;color:#8792B0;border-top:1px solid #29365C}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}
+@media(max-width:450px){.container{padding:20px 12px}.panel{padding:16px}.metrics{grid-template-columns:1fr 1fr}.metric strong{font-size:17px}}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+<a href="../index.html" class="logo">Electro<span>Lab.</span></a>
+<nav>
+<a href="../index.html">Home</a>
+<a href="index.html">Analog Lab</a>
+<a href="../digital/index.html">Digital Lab</a>
+</nav>
+</header>
+
+<main class="container">
+<section class="heading">
+<p class="eyebrow">ANALOG ELECTRONICS · EXPERIMENT</p>
+<h1>Resistors in Parallel</h1>
+<p class="subtitle">Explore how voltage, branch current and equivalent resistance behave in a parallel circuit.</p>
+</section>
+
+<div class="layout">
+<div>
+<section class="panel">
+<h2><span style="color:#00D9FF">01.</span> Interactive Circuit</h2>
+<div class="circuit-wrap">
+<svg viewBox="0 0 700 410" role="img" aria-label="Three resistors connected in parallel across a battery">
+<!-- Supply rails -->
+<path class="wire" d="M125 85 H610 M125 85 V325 H610 V85"/>
+<!-- Branches -->
+<path class="wire" d="M260 85 V155 M260 205 V325"/>
+<path class="wire" d="M410 85 V155 M410 205 V325"/>
+<path class="wire" d="M560 85 V155 M560 205 V325"/>
+<!-- Resistors -->
+<rect class="resistor" x="225" y="155" width="70" height="50"/>
+<rect class="resistor" x="375" y="155" width="70" height="50"/>
+<rect class="resistor" x="525" y="155" width="70" height="50"/>
+<text class="component-text" x="260" y="185">R1</text>
+<text class="component-text" x="410" y="185">R2</text>
+<text class="component-text" x="560" y="185">R3</text>
+<text class="small-text" x="260" y="230" id="svgR1">100 Ω</text>
+<text class="small-text" x="410" y="230" id="svgR2">200 Ω</text>
+<text class="small-text" x="560" y="230" id="svgR3">300 Ω</text>
+<!-- Battery -->
+<path class="wire" d="M125 85 V145 M125 215 V325"/>
+<line class="battery" x1="95" y1="145" x2="155" y2="145"/>
+<line class="battery" x1="110" y1="215" x2="140" y2="215"/>
+<text class="component-text" x="125" y="130">+</text>
+<text class="component-text" x="125" y="240">−</text>
+<text class="small-text" x="125" y="270">DC Supply</text>
+<text class="component-text" id="svgVoltage" x="125" y="290">12 V</text>
+<!-- Current arrows -->
+<path class="current-path" d="M125 85 H610 V325 H125"/>
+<path d="M250 115 L260 130 L270 115" stroke="#00D9FF" stroke-width="2.5" fill="none"/>
+<path d="M400 115 L410 130 L420 115" stroke="#00D9FF" stroke-width="2.5" fill="none"/>
+<path d="M550 115 L560 130 L570 115" stroke="#00D9FF" stroke-width="2.5" fill="none"/>
+<text class="small-text" x="410" y="365">Three independent current paths</text>
+<text class="small-text" x="410" y="385">Common voltage across each branch</text>
+</svg>
+</div>
+<p class="explanation">All three resistors are connected across the same two supply points. Therefore, voltage is equal across every branch, while current divides between the branches.</p>
+</section>
+
+<section class="panel">
+<h2><span style="color:#00D9FF">02.</span> Circuit Controls</h2>
+<div class="control">
+<label for="voltage">Supply Voltage (V) <input type="number" id="voltage" min="1" max="24" step="0.5" value="12"></label>
+<input type="range" id="voltageRange" min="1" max="24" step="0.5" value="12">
+</div>
+<div class="control">
+<label for="r1">Resistor R1 (Ω) <input type="number" id="r1" min="1" max="10000" value="100"></label>
+<input type="range" id="r1Range" min="1" max="1000" value="100">
+</div>
+<div class="control">
+<label for="r2">Resistor R2 (Ω) <input type="number" id="r2" min="1" max="10000" value="200"></label>
+<input type="range" id="r2Range" min="1" max="1000" value="200">
+</div>
+<div class="control">
+<label for="r3">Resistor R3 (Ω) <input type="number" id="r3" min="1" max="10000" value="300"></label>
+<input type="range" id="r3Range" min="1" max="1000" value="300">
+</div>
+<p class="explanation">Change any value to see how the current in each branch and the total current change automatically.</p>
+</section>
+</div>
+
+<div>
+<section class="panel">
+<h2><span style="color:#00D9FF">03.</span> Live Results</h2>
+<div class="metrics">
+<div class="metric"><span>Equivalent Resistance</span><strong id="totalR">54.545 Ω</strong><small>1/Rₜ = 1/R1 + 1/R2 + 1/R3</small></div>
+<div class="metric"><span>Total Current</span><strong id="totalI">220 mA</strong><small>It = I1 + I2 + I3</small></div>
+<div class="metric"><span>Branch Current I1</span><strong id="i1">120 mA</strong><small>I1 = V/R1</small></div>
+<div class="metric"><span>Branch Current I2</span><strong id="i2">60 mA</strong><small>I2 = V/R2</small></div>
+<div class="metric"><span>Branch Current I3</span><strong id="i3">40 mA</strong><small>I3 = V/R3</small></div>
+<div class="metric"><span>Total Power</span><strong id="power">2.64 W</strong><small>P = V × It</small></div>
+</div>
+</section>
+
+<section class="panel">
+<h2><span style="color:#00D9FF">04.</span> Branch Analysis</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Branch</th><th>Resistance</th><th>Voltage</th><th>Current</th><th>Power</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td id="tableR1">100 Ω</td><td id="tableV1">12 V</td><td id="tableI1">120 mA</td><td id="tableP1">1.44 W</td></tr>
+<tr><td>R2</td><td id="tableR2">200 Ω</td><td id="tableV2">12 V</td><td id="tableI2">60 mA</td><td id="tableP2">0.72 W</td></tr>
+<tr><td>R3</td><td id="tableR3">300 Ω</td><td id="tableV3">12 V</td><td id="tableI3">40 mA</td><td id="tableP3">0.48 W</td></tr>
+</tbody>
+</table>
+</div>
+<div class="formula">
+<strong>Kirchhoff's Current Law (KCL)</strong><br>
+Total current = Sum of branch currents<br>
+<span id="kcl">220 mA = 120 mA + 60 mA + 40 mA</span>
+</div>
+<p class="status" id="status">✓ KCL verified</p>
+</section>
+
+<section class="panel">
+<h2><span style="color:#00D9FF">05.</span> Theory & Formulae</h2>
+<div class="formula"><strong>Equivalent Resistance</strong><br>1/Rₜ = 1/R1 + 1/R2 + 1/R3</div>
+<div class="formula"><strong>Branch Current</strong><br>Iₙ = V/Rₙ</div>
+<div class="formula"><strong>Total Current</strong><br>It = I1 + I2 + I3</div>
+<div class="formula"><strong>Power</strong><br>P = V × I = V²/R</div>
+<p class="explanation">In a parallel circuit, the voltage across each branch is the same. Total current is the sum of all branch currents. Adding another parallel resistor decreases the equivalent resistance.</p>
+</section>
+</div>
+</div>
+</main>
+
+<footer>ElectroLab © 2026 | Resistors in Parallel Simulator</footer>
+
+<script>
+const ids=["voltage","r1","r2","r3"];
+
+function fmt(n,d=3){
+    return Number(n.toFixed(d)).toString();
+}
+function updateCircuit(){
+    const V=Math.min(24,Math.max(1,Number(document.getElementById("voltage").value)||1));
+    const R=[1,2,3].map(n=>Math.min(10000,Math.max(1,Number(document.getElementById("r"+n).value)||1)));
+
+    document.getElementById("voltage").value=V;
+    R.forEach((v,i)=>document.getElementById("r"+(i+1)).value=v);
+
+    document.getElementById("voltageRange").value=V;
+    R.forEach((v,i)=>document.getElementById("r"+(i+1)+"Range").value=Math.min(1000,v));
+
+    const currents=R.map(r=>V/r);
+    const totalI=currents.reduce((a,b)=>a+b,0);
+    const totalR=1/R.reduce((sum,r)=>sum+1/r,0);
+    const powers=R.map((r,i)=>V*currents[i]);
+    const totalP=V*totalI;
+
+    document.getElementById("totalR").textContent=fmt(totalR,3)+" Ω";
+    document.getElementById("totalI").textContent=fmt(totalI*1000,3)+" mA";
+    currents.forEach((i,index)=>{
+        document.getElementById("i"+(index+1)).textContent=fmt(i*1000,3)+" mA";
+    });
+    document.getElementById("power").textContent=fmt(totalP,4)+" W";
+
+    document.getElementById("svgVoltage").textContent=fmt(V,2)+" V";
+    R.forEach((r,i)=>document.getElementById("svgR"+(i+1)).textContent=fmt(r,2)+" Ω");
+
+    R.forEach((r,i)=>{
+        const n=i+1;
+        document.getElementById("tableR"+n).textContent=fmt(r,2)+" Ω";
+        document.getElementById("tableV"+n).textContent=fmt(V,3)+" V";
+        document.getElementById("tableI"+n).textContent=fmt(currents[i]*1000,3)+" mA";
+        document.getElementById("tableP"+n).textContent=fmt(powers[i],4)+" W";
+    });
+
+    document.getElementById("kcl").textContent=
+        fmt(totalI*1000,3)+" mA = "+currents.map(i=>fmt(i*1000,3)+" mA").join(" + ");
+
+    const difference=Math.abs(totalI-currents.reduce((a,b)=>a+b,0));
+    document.getElementById("status").textContent=
+        difference<1e-10
+        ?"✓ KCL verified: total current equals the sum of branch currents."
+        :"Check current values.";
+}
+
+ids.forEach(id=>{
+    const number=document.getElementById(id);
+    const range=document.getElementById(id+"Range");
+    number.addEventListener("input",updateCircuit);
+    range.addEventListener("input",()=>{
+        number.value=range.value;
+        updateCircuit();
+    });
+});
+updateCircuit();
+</script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resistors in Series | ElectroLab</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080B20;color:#F4F7FF;font-family:Arial,sans-serif}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;background:#10152D;border-bottom:1px solid #29365C;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;color:white;text-decoration:none}
+.logo span{color:#00D9FF}
+.navbar nav{display:flex;gap:20px;flex-wrap:wrap}
+.navbar nav a{color:#C5CEE5;text-decoration:none;font-size:14px}
+.navbar nav a:hover{color:#00D9FF}
+.container{max-width:1150px;margin:auto;padding:30px 20px 70px}
+.heading{text-align:center;margin:25px 0 35px}
+.eyebrow{color:#00D9FF;letter-spacing:3px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(30px,5vw,46px);margin:12px 0;background:linear-gradient(90deg,#00D9FF,#A855F7,#FF4FA3);background-clip:text;-webkit-background-clip:text;color:transparent}
+.subtitle{color:#AAB5D0;line-height:1.6}
+.layout{display:grid;grid-template-columns: minmax(0,1.1fr) minmax(300px,.9fr);gap:22px}
+.panel{background:linear-gradient(145deg,#151D3B,#10152D);border:1px solid #29365C;border-radius:17px;padding:23px;margin-bottom:22px}
+.panel h2{font-size:20px;margin:0 0 20px}
+.circuit-wrap{background:#090F25;border:1px solid #29365C;border-radius:13px;padding:12px;overflow:hidden}
+svg{width:100%;height:auto;display:block}
+.wire{stroke:#8495B8;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.current-path{stroke:#00D9FF;stroke-width:2.5;stroke-dasharray:9 13;fill:none;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-44}}
+.resistor{fill:#202D50;stroke:#A855F7;stroke-width:2.5;rx:7}
+.component-text{fill:#fff;font-size:14px;font-weight:bold;text-anchor:middle}
+.small-text{fill:#AAB5D0;font-size:12px;text-anchor:middle}
+.battery{stroke:#00D9FF;stroke-width:4;stroke-linecap:round}
+.control{margin:18px 0}
+.control label{display:flex;justify-content:space-between;gap:10px;color:#DCE5FA;font-size:14px;margin-bottom:9px}
+.control input{width:100%;accent-color:#00D9FF}
+input[type=number]{background:#090F25;color:white;border:1px solid #405078;border-radius:8px;padding:10px;width:105px;font-size:14px}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.metric{background:#090F25;border:1px solid #29365C;padding:15px;border-radius:12px}
+.metric span{display:block;color:#9BAAC8;font-size:12px;margin-bottom:8px}
+.metric strong{font-size:22px;color:#00D9FF}
+.metric small{color:#9BAAC8}
+.formula{background:#090F25;border-left:3px solid #A855F7;padding:14px;border-radius:8px;color:#DCE5FA;line-height:1.8;margin:12px 0}
+.explanation{color:#B6C2DE;font-size:14px;line-height:1.7}
+.status{color:#B6FF4A;font-weight:bold}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:380px}
+th,td{text-align:center;padding:12px;border-bottom:1px solid #29365C;font-size:13px}
+th{color:#00D9FF}
+td{color:#DCE5FA}
+footer{text-align:center;padding:22px;color:#8792B0;border-top:1px solid #29365C}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}
+@media(max-width:450px){.container{padding:20px 12px}.panel{padding:16px}.metrics{grid-template-columns:1fr 1fr}.metric strong{font-size:18px}}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+<a href="../index.html" class="logo">Electro<span>Lab.</span></a>
+<nav>
+<a href="../index.html">Home</a>
+<a href="index.html">Analog Lab</a>
+<a href="../digital/index.html">Digital Lab</a>
+</nav>
+</header>
+
+<main class="container">
+
+<section class="heading">
+<p class="eyebrow">ANALOG ELECTRONICS · EXPERIMENT</p>
+<h1>Resistors in Series</h1>
+<p class="subtitle">Explore how resistance, current and voltage behave when resistors are connected in series.</p>
+</section>
+
+<div class="layout">
+
+<div>
+<section class="panel">
+<h2><span style="color:#00D9FF">01.</span> Interactive Circuit</h2>
+
+<div class="circuit-wrap">
+<svg viewBox="0 0 700 340" role="img" aria-label="Battery connected in series with three resistors">
+<!-- Circuit wires -->
+<path class="wire" d="M110 80 H590 V260 H110 V80"/>
+<path class="wire" d="M110 80 V145 M110 195 V260"/>
+
+<!-- Battery -->
+<line class="battery" x1="85" y1="145" x2="135" y2="145"/>
+<line class="battery" x1="98" y1="195" x2="122" y2="195"/>
+<text class="component-text" x="110" y="125">+</text>
+<text class="component-text" x="110" y="220">−</text>
+<text class="small-text" x="110" y="295">Battery</text>
+<text id="svgVoltage" class="component-text" x="110" y="315">12 V</text>
+
+<!-- Resistors -->
+<rect class="resistor" x="190" y="60" width="100" height="40"/>
+<rect class="resistor" x="350" y="60" width="100" height="40"/>
+<rect class="resistor" x="510" y="60" width="65" height="40"/>
+
+<text class="component-text" x="240" y="85">R1</text>
+<text class="component-text" x="400" y="85">R2</text>
+<text class="component-text" x="542" y="85">R3</text>
+
+<text id="svgR1" class="small-text" x="240" y="125">100 Ω</text>
+<text id="svgR2" class="small-text" x="400" y="125">200 Ω</text>
+<text id="svgR3" class="small-text" x="542" y="125">300 Ω</text>
+
+<!-- Animated current direction -->
+<path class="current-path" d="M145 80 H590 V260 H110 V80"/>
+<path d="M310 70 L325 80 L310 90" stroke="#00D9FF" stroke-width="3" fill="none"/>
+<text class="small-text" x="400" y="165">Same current through</text>
+<text class="small-text" x="400" y="183">all three resistors</text>
+<text class="small-text" x="350" y="290">Series circuit</text>
+</svg>
+</div>
+
+<p class="explanation">The resistors are connected one after another in a single path. The same current flows through every resistor.</p>
+</section>
+
+<section class="panel">
+<h2><span style="color:#00D9FF">02.</span> Circuit Controls</h2>
+
+<div class="control">
+<label for="voltage">Supply Voltage (V) <input type="number" id="voltage" min="1" max="24" step="0.5" value="12"></label>
+<input type="range" id="voltageRange" min="1" max="24" step="0.5" value="12">
+</div>
+
+<div class="control">
+<label for="r1">Resistor R1 (Ω) <input type="number" id="r1" min="1" max="10000" value="100"></label>
+<input type="range" id="r1Range" min="1" max="1000" value="100">
+</div>
+
+<div class="control">
+<label for="r2">Resistor R2 (Ω) <input type="number" id="r2" min="1" max="10000" value="200"></label>
+<input type="range" id="r2Range" min="1" max="1000" value="200">
+</div>
+
+<div class="control">
+<label for="r3">Resistor R3 (Ω) <input type="number" id="r3" min="1" max="10000" value="300"></label>
+<input type="range" id="r3Range" min="1" max="1000" value="300">
+</div>
+
+<p class="explanation">Change the sliders or enter values directly. Calculations update automatically.</p>
+</section>
+</div>
+
+<div>
+<section class="panel">
+<h2><span style="color:#00D9FF">03.</span> Live Results</h2>
+
+<div class="metrics">
+<div class="metric">
+<span>Total Resistance</span>
+<strong id="totalR">600 Ω</strong>
+<small>Rₜ = R1 + R2 + R3</small>
+</div>
+<div class="metric">
+<span>Circuit Current</span>
+<strong id="current">20 mA</strong>
+<small>I = V / Rₜ</small>
+</div>
+<div class="metric">
+<span>Voltage across R1</span>
+<strong id="v1">2 V</strong>
+<small>V1 = I × R1</small>
+</div>
+<div class="metric">
+<span>Voltage across R2</span>
+<strong id="v2">4 V</strong>
+<small>V2 = I × R2</small>
+</div>
+<div class="metric">
+<span>Voltage across R3</span>
+<strong id="v3">6 V</strong>
+<small>V3 = I × R3</small>
+</div>
+<div class="metric">
+<span>Total Power</span>
+<strong id="power">0.24 W</strong>
+<small>P = V × I</small>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2><span style="color:#00D9FF">04.</span> Voltage Distribution</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Resistor</th><th>Resistance</th><th>Voltage Drop</th><th>Power</th></tr>
+</thead>
+<tbody>
+<tr><td>R1</td><td id="tableR1">100 Ω</td><td id="tableV1">2 V</td><td id="tableP1">0.04 W</td></tr>
+<tr><td>R2</td><td id="tableR2">200 Ω</td><td id="tableV2">4 V</td><td id="tableP2">0.08 W</td></tr>
+<tr><td>R3</td><td id="tableR3">300 Ω</td><td id="tableV3">6 V</td><td id="tableP3">0.12 W</td></tr>
+</tbody>
+</table>
+</div>
+<div class="formula">
+<strong>Kirchhoff's Voltage Law (KVL)</strong><br>
+Supply voltage = Sum of voltage drops<br>
+<span id="kvl">12 V = 2 V + 4 V + 6 V</span>
+</div>
+<p class="status" id="status">✓ KVL verified</p>
+</section>
+
+<section class="panel">
+<h2><span style="color:#00D9FF">05.</span> Theory & Formulae</h2>
+<div class="formula">
+<strong>Equivalent Resistance</strong><br>
+Rₜ = R1 + R2 + R3
+</div>
+<div class="formula">
+<strong>Ohm's Law</strong><br>
+I = V / Rₜ
+</div>
+<div class="formula">
+<strong>Voltage Drop</strong><br>
+Vₙ = I × Rₙ
+</div>
+<div class="formula">
+<strong>Power</strong><br>
+P = V × I = I²R
+</div>
+<p class="explanation">In a series circuit, equivalent resistance is the sum of all resistances. Current is identical through each resistor, while the supply voltage is divided across them.</p>
+</section>
+</div>
+</div>
+
+</main>
+
+<footer>ElectroLab © 2026 | Resistors in Series Simulator</footer>
+
+<script>
+const ids = ["voltage","r1","r2","r3"];
+
+function format(value, digits=3){
+    return Number(value.toFixed(digits)).toString();
+}
+
+function updateCircuit(){
+    const V = Math.min(24, Math.max(1, Number(document.getElementById("voltage").value) || 1));
+    const R1 = Math.min(10000, Math.max(1, Number(document.getElementById("r1").value) || 1));
+    const R2 = Math.min(10000, Math.max(1, Number(document.getElementById("r2").value) || 1));
+    const R3 = Math.min(10000, Math.max(1, Number(document.getElementById("r3").value) || 1));
+
+    document.getElementById("voltage").value = V;
+    document.getElementById("r1").value = R1;
+    document.getElementById("r2").value = R2;
+    document.getElementById("r3").value = R3;
+
+    document.getElementById("voltageRange").value = Math.min(24,V);
+    document.getElementById("r1Range").value = Math.min(1000,R1);
+    document.getElementById("r2Range").value = Math.min(1000,R2);
+    document.getElementById("r3Range").value = Math.min(1000,R3);
+
+    const Rt = R1 + R2 + R3;
+    const I = V / Rt;
+    const resistors = [R1,R2,R3];
+    const drops = resistors.map(R => I * R);
+    const powers = resistors.map(R => I * I * R);
+    const totalPower = V * I;
+
+    document.getElementById("totalR").textContent = format(Rt,2) + " Ω";
+    document.getElementById("current").textContent = format(I*1000,3) + " mA";
+    document.getElementById("v1").textContent = format(drops[0],3) + " V";
+    document.getElementById("v2").textContent = format(drops[1],3) + " V";
+    document.getElementById("v3").textContent = format(drops[2],3) + " V";
+    document.getElementById("power").textContent = format(totalPower,4) + " W";
+
+    document.getElementById("svgVoltage").textContent = format(V,2) + " V";
+    document.getElementById("svgR1").textContent = format(R1,2) + " Ω";
+    document.getElementById("svgR2").textContent = format(R2,2) + " Ω";
+    document.getElementById("svgR3").textContent = format(R3,2) + " Ω";
+
+    for(let i=0;i<3;i++){
+        document.getElementById("tableR"+(i+1)).textContent = format(resistors[i],2)+" Ω";
+        document.getElementById("tableV"+(i+1)).textContent = format(drops[i],3)+" V";
+        document.getElementById("tableP"+(i+1)).textContent = format(powers[i],4)+" W";
+    }
+
+    document.getElementById("kvl").textContent =
+        format(V,3)+" V = "+drops.map(x=>format(x,3)+" V").join(" + ");
+
+    const difference = Math.abs(V - drops.reduce((a,b)=>a+b,0));
+    document.getElementById("status").textContent =
+        difference < 0.000001 ? "✓ KVL verified: supply voltage equals total voltage drop." : "Check voltage values.";
+}
+
+ids.forEach(id=>{
+    const numberInput = document.getElementById(id);
+    const rangeInput = document.getElementById(id+"Range");
+
+    numberInput.addEventListener("input", updateCircuit);
+    rangeInput.addEventListener("input", ()=>{
+        numberInput.value = rangeInput.value;
+        updateCircuit();
+    });
+});
+
+updateCircuit();
+</script>
+
+</body>
+</html>

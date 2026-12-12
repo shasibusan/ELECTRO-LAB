@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wheatstone Bridge | ElectroLab</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b20;color:#f3f6ff;font-family:Arial,sans-serif}
+.page{max-width:1200px;margin:auto;padding:25px 18px 55px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+a{color:#00d9ff;text-decoration:none;font-weight:bold}
+h1{font-size:clamp(28px,5vw,42px);margin:28px 0 8px}
+h2{font-size:21px;color:#00d9ff;margin-top:0}
+.sub,.muted{color:#aab7d4;line-height:1.7}
+.panel{background:#111832;border:1px solid #29375c;border-radius:16px;padding:22px;margin-top:20px}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.diagram-wrap{background:#080f27;border:1px solid #29375c;border-radius:13px;padding:10px}
+svg{width:100%;height:auto;display:block}
+.wire{stroke:#8293b7;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wire.active{stroke:#00d9ff;filter:drop-shadow(0 0 5px #00d9ff)}
+.diodes{cursor:pointer}
+.diodes polygon{fill:#182b4b;stroke:#00d9ff;stroke-width:3}
+.diodes line{stroke:#00d9ff;stroke-width:4}
+.diodes text{fill:#fff;font-size:17px;font-weight:bold}
+.diodes.removed{opacity:.13}
+.diodes.removed polygon,.diodes.removed line{stroke:#ff4f79}
+.led{fill:#26334d;stroke:#9aabc9;stroke-width:3}
+.led.glow1{fill:#ff4fa3;stroke:#ffb0d1;filter:drop-shadow(0 0 12px #ff4fa3)}
+.led.glow2{fill:#b6ff4a;stroke:#e2ffac;filter:drop-shadow(0 0 12px #b6ff4a)}
+.ledlabel{fill:#fff;font-size:15px;font-weight:bold}
+.node{fill:#00d9ff}
+.control{background:#080f27;border:1px solid #29375c;border-radius:11px;padding:14px;margin:12px 0}
+.control label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:bold}
+select{background:#111832;color:white;border:1px solid #40547e;border-radius:8px;padding:9px}
+button{border:0;border-radius:9px;padding:11px 15px;font-weight:bold;cursor:pointer;background:#00d9ff;color:#061020}
+button:hover{background:#a6f3ff}
+button.secondary{background:#27385d;color:white}
+button.danger{background:#ff4f79;color:#fff}
+.diodelist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.diode-control{background:#080f27;border:1px solid #29375c;border-radius:10px;padding:12px}
+.diode-control strong{display:block;margin-bottom:9px}
+.diode-control button{width:100%;font-size:13px}
+.switchrow{display:flex;gap:10px;flex-wrap:wrap}
+.indicator{display:flex;align-items:center;gap:13px;background:#080f27;padding:15px;border-radius:11px;margin-top:13px}
+.lamp{height:25px;width:25px;border-radius:50%;background:#39445d;border:2px solid #8293b7}
+.lamp.on{background:#ff4fa3;box-shadow:0 0 15px #ff4fa3}
+.lamp.green{background:#b6ff4a;box-shadow:0 0 15px #b6ff4a}
+.status{font-size:18px;font-weight:bold}
+.good{color:#b6ff4a}
+.bad{color:#ff789b}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{background:#080f27;border:1px solid #29375c;border-radius:11px;padding:15px}
+.metric span{display:block;color:#9eaccb;font-size:13px;margin-bottom:9px}
+.metric strong{font-size:21px;color:#b6ff4a}
+.formula{background:#080f27;padding:15px;border-radius:10px;line-height:1.9;margin-top:13px}
+.note{font-size:13px;color:#9eaccb;line-height:1.7}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:450px){.grid{grid-template-columns:1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<nav>
+<a href="index.html">← Analog Laboratory</a>
+<a href="../index.html">ElectroLab Home</a>
+</nav>
+
+<h1>Four-Diode Bridge with Two LEDs</h1>
+<p class="sub">Explore the bridge circuit, change the battery polarity, and remove individual diodes to investigate the balanced and faulty conditions.</p>
+
+<div class="layout">
+
+<section class="panel">
+<h2>Interactive Circuit Diagram</h2>
+<div class="diagram-wrap">
+<svg viewBox="0 0 680 540" role="img" aria-label="Four diode diamond bridge with two oppositely connected LEDs">
+
+<!-- Main bridge wiring -->
+<g id="mainWires">
+<path class="wire" d="M340 75 L145 270 L340 465 L535 270 Z"/>
+<path class="wire" d="M145 270 H535"/>
+</g>
+
+<!-- Battery and switch -->
+<g>
+<path d="M340 30 V75" class="wire active"/>
+<path d="M340 465 V505" class="wire active"/>
+<circle cx="340" cy="30" r="7" fill="#b6ff4a"/>
+<circle cx="340" cy="505" r="7" fill="#b6ff4a"/>
+<text x="365" y="35" fill="#fff" font-size="17" font-weight="bold">Battery +</text>
+<text x="365" y="510" fill="#fff" font-size="17" font-weight="bold">Battery −</text>
+</g>
+
+<!-- Diode D1: top-left -->
+<g id="D1" class="diodes" transform="translate(243 173) rotate(45)">
+<polygon points="-20,-15 8,0 -20,15"/>
+<line x1="11" y1="-17" x2="11" y2="17"/>
+</g>
+<text x="155" y="150" fill="#fff" font-size="17" font-weight="bold">D1</text>
+
+<!-- Diode D2: top-right -->
+<g id="D2" class="diodes" transform="translate(437 173) rotate(135)">
+<polygon points="-20,-15 8,0 -20,15"/>
+<line x1="11" y1="-17" x2="11" y2="17"/>
+</g>
+<text x="495" y="150" fill="#fff" font-size="17" font-weight="bold">D2</text>
+
+<!-- Diode D3: bottom-left -->
+<g id="D3" class="diodes" transform="translate(243 367) rotate(-45)">
+<polygon points="-20,-15 8,0 -20,15"/>
+<line x1="11" y1="-17" x2="11" y2="17"/>
+</g>
+<text x="155" y="400" fill="#fff" font-size="17" font-weight="bold">D3</text>
+
+<!-- Diode D4: bottom-right -->
+<g id="D4" class="diodes" transform="translate(437 367) rotate(-135)">
+<polygon points="-20,-15 8,0 -20,15"/>
+<line x1="11" y1="-17" x2="11" y2="17"/>
+</g>
+<text x="495" y="400" fill="#fff" font-size="17" font-weight="bold">D4</text>
+
+<!-- Centre LED connections -->
+<path d="M145 270 H260 M420 270 H535" class="wire"/>
+<path d="M260 270 V225 H420 V270" stroke="#8293b7" stroke-width="4" fill="none"/>
+<path d="M260 270 V315 H420 V270" stroke="#8293b7" stroke-width="4" fill="none"/>
+
+<!-- LED 1: upper branch -->
+<circle id="LED1" class="led" cx="340" cy="225" r="17"/>
+<path d="M330 225 L350 225 M340 215 V235" stroke="#fff" stroke-width="2"/>
+<text x="365" y="205" class="ledlabel">LED 1</text>
+<text x="365" y="222" fill="#ffb0d1" font-size="12">Forward direction →</text>
+
+<!-- LED 2: lower branch, opposite orientation -->
+<circle id="LED2" class="led" cx="340" cy="315" r="17"/>
+<path d="M330 315 L350 315 M340 305 V325" stroke="#fff" stroke-width="2"/>
+<text x="365" y="300" class="ledlabel">LED 2</text>
+<text x="365" y="338" fill="#caff85" font-size="12">← Reverse direction</text>
+
+<!-- Junctions -->
+<circle class="node" cx="340" cy="75" r="5"/>
+<circle class="node" cx="145" cy="270" r="5"/>
+<circle class="node" cx="535" cy="270" r="5"/>
+<circle class="node" cx="340" cy="465" r="5"/>
+
+<text x="110" y="250" fill="#9eaccb" font-size="13">Left node</text>
+<text x="505" y="250" fill="#9eaccb" font-size="13">Right node</text>
+</svg>
+</div>
+<p class="note">Select a diode below to remove or reconnect it. The diagram updates to show the component condition.</p>
+</section>
+
+<section class="panel">
+<h2>Experiment Controls</h2>
+
+<div class="control">
+<label for="polarity">Battery Polarity</label>
+<select id="polarity">
+<option value="normal">Normal (+ at top)</option>
+<option value="reverse">Reversed (+ at bottom)</option>
+</select>
+</div>
+
+<div class="control">
+<strong>Power Switch</strong>
+<div class="switchrow" style="margin-top:12px">
+<button id="powerButton">Switch ON</button>
+<button class="secondary" id="resetButton">Reset Circuit</button>
+</div>
+<p class="note" id="powerText">Power is currently OFF.</p>
+</div>
+
+<h2 style="margin-top:22px">Remove / Reconnect Diodes</h2>
+<div class="diodelist" id="diodeControls"></div>
+
+<div class="indicator">
+<div id="statusLamp" class="lamp"></div>
+<div>
+<div class="note">Bridge Condition</div>
+<div id="bridgeStatus" class="status">POWER OFF</div>
+</div>
+</div>
+
+<div class="indicator">
+<div id="ledStatusLamp" class="lamp"></div>
+<div>
+<div class="note">LED Indication</div>
+<div id="ledStatus" class="status">Both LEDs OFF</div>
+</div>
+</div>
+</section>
+</div>
+
+<section class="panel">
+<h2>Live Simulation Readings</h2>
+<div class="grid">
+<div class="metric">
+<span>Battery Voltage</span>
+<strong id="voltage">5.0 V</strong>
+</div>
+<div class="metric">
+<span>Conducting Diodes</span>
+<strong id="conducting">0 / 4</strong>
+</div>
+<div class="metric">
+<span>Bridge Output</span>
+<strong id="output">0.0 V</strong>
+</div>
+<div class="metric">
+<span>LED 1 Condition</span>
+<strong id="led1Condition">OFF</strong>
+</div>
+<div class="metric">
+<span>LED 2 Condition</span>
+<strong id="led2Condition">OFF</strong>
+</div>
+<div class="metric">
+<span>Estimated LED Current</span>
+<strong id="current">0 mA</strong>
+</div>
+</div>
+<div class="formula" id="calculation">
+Switch ON to begin the simulation.
+</div>
+</section>
+
+<section class="panel">
+<h2>Working Principle</h2>
+<p class="sub">The four diodes form a bridge rectifier arrangement. The two LEDs are connected in opposite directions across the bridge output.</p>
+<ul class="sub">
+<li>With normal battery polarity, LED 1 is forward biased and LED 2 is reverse biased.</li>
+<li>When battery polarity is reversed, LED 2 becomes forward biased and LED 1 becomes reverse biased.</li>
+<li>When all four diodes are connected, the bridge provides a complete path for current.</li>
+<li>Removing any one diode opens the bridge path. The LEDs turn OFF and the simulator reports an incomplete bridge.</li>
+</ul>
+<p class="note"><strong>Simulation note:</strong> This is an idealised educational model. The current is estimated using a virtual 220 Ω current-limiting resistance and typical diode/LED forward drops. It is not a physical wiring guide. The bridge's complete-path test is used as the experiment's balanced/incomplete indicator.</p>
+</section>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const diodeNames = ["D1","D2","D3","D4"];
+const diodePresent = {
+  D1:true,
+  D2:true,
+  D3:true,
+  D4:true
+};
+
+let powerOn = false;
+let polarity = "normal";
+
+function buildDiodeControls(){
+  $("diodeControls").innerHTML = diodeNames.map(name => `
+    <div class="diode-control">
+      <strong>${name}</strong>
+      <button class="danger" id="toggle${name}">Remove ${name}</button>
+    </div>
+  `).join("");
+
+  diodeNames.forEach(name => {
+    $("toggle"+name).addEventListener("click", () => {
+      diodePresent[name] = !diodePresent[name];
+      update();
+    });
+  });
+}
+
+function update(){
+  const allPresent = diodeNames.every(name => diodePresent[name]);
+  const missing = diodeNames.filter(name => !diodePresent[name]);
+
+  $("polarity").value = polarity;
+
+  diodeNames.forEach(name => {
+    const element = $(name);
+    const present = diodePresent[name];
+
+    element.classList.toggle("removed", !present);
+
+    $("toggle"+name).textContent =
+      present ? "Remove "+name : "Reconnect "+name;
+
+    $("toggle"+name).className =
+      present ? "danger" : "";
+  });
+
+  $("powerButton").textContent = powerOn ? "Switch OFF" : "Switch ON";
+  $("powerButton").className = powerOn ? "danger" : "";
+
+  $("powerText").textContent =
+    powerOn ? "Power is currently ON." : "Power is currently OFF.";
+
+  const complete = powerOn && allPresent;
+
+  let forwardDiodes = [];
+  let reverseDiodes = [];
+
+  if(polarity === "normal"){
+    forwardDiodes = ["D1","D4"];
+    reverseDiodes = ["D2","D3"];
+  }else{
+    forwardDiodes = ["D2","D3"];
+    reverseDiodes = ["D1","D4"];
+  }
+
+  const conducting = complete ? 2 : 0;
+  const voltage = 5;
+  const diodeDrop = 0.7;
+  const ledDrop = 2.0;
+  const resistance = 220;
+
+  let led1On = false;
+  let led2On = false;
+  let current = 0;
+  let outputVoltage = 0;
+
+  if(complete){
+    outputVoltage = voltage - (2 * diodeDrop);
+    current = Math.max(0,(outputVoltage-ledDrop)/resistance)*1000;
+
+    if(polarity === "normal"){
+      led1On = current > 0;
+    }else{
+      led2On = current > 0;
+    }
+  }
+
+  $("LED1").classList.toggle("glow1",led1On);
+  $("LED2").classList.toggle("glow2",led2On);
+
+  $("voltage").textContent = powerOn ? "5.0 V" : "0.0 V";
+  $("conducting").textContent = conducting+" / 4";
+  $("output").textContent = outputVoltage.toFixed(2)+" V";
+  $("led1Condition").textContent = led1On ? "FORWARD / ON" : (complete ? "REVERSE / OFF" : "OFF");
+  $("led2Condition").textContent = led2On ? "FORWARD / ON" : (complete ? "REVERSE / OFF" : "OFF");
+  $("current").textContent = current.toFixed(2)+" mA";
+
+  const bridgeLamp = $("statusLamp");
+  const bridgeStatus = $("bridgeStatus");
+
+  if(!powerOn){
+    bridgeStatus.textContent = "POWER OFF";
+    bridgeStatus.className = "status";
+    bridgeLamp.className = "lamp";
+  }else if(allPresent){
+    bridgeStatus.textContent = "BALANCED / COMPLETE";
+    bridgeStatus.className = "status good";
+    bridgeLamp.className = "lamp green";
+  }else{
+    bridgeStatus.textContent = "NOT BALANCED / OPEN";
+    bridgeStatus.className = "status bad";
+    bridgeLamp.className = "lamp on";
+  }
+
+  $("ledStatus").textContent =
+    led1On ? "LED 1 ON – LED 2 OFF" :
+    led2On ? "LED 2 ON – LED 1 OFF" :
+    "Both LEDs OFF";
+
+  $("ledStatusLamp").className =
+    (led1On || led2On) ? "lamp on" : "lamp";
+
+  if(!powerOn){
+    $("calculation").innerHTML =
+      "<strong>Power is OFF.</strong><br>Turn ON the switch to apply the battery voltage.";
+  }else if(!allPresent){
+    $("calculation").innerHTML =
+      "<strong>Bridge is incomplete.</strong><br>"+
+      "Missing component(s): "+missing.join(", ")+"<br>"+
+      "A continuous diode path is not available.<br>"+
+      "LED 1 = OFF; LED 2 = OFF.<br>"+
+      "Estimated current = 0 mA.";
+  }else{
+    $("calculation").innerHTML =
+      "<strong>Bridge is complete.</strong><br>"+
+      "Battery voltage = 5 V<br>"+
+      "Two conducting diode drops = 2 × 0.7 = 1.4 V<br>"+
+      "Bridge output = 5 − 1.4 = "+outputVoltage.toFixed(2)+" V<br>"+
+      "LED forward voltage = 2.0 V<br>"+
+      "Virtual current-limiting resistance = 220 Ω<br>"+
+      "Estimated LED current = (3.6 − 2.0) / 220<br>"+
+      "Estimated current = "+current.toFixed(2)+" mA<br>"+
+      "Forward-biased diodes: "+forwardDiodes.join(", ")+"<br>"+
+      "Reverse-biased diodes: "+reverseDiodes.join(", ")+"<br>"+
+      "LED 1 = "+(led1On?"ON":"OFF")+"; LED 2 = "+(led2On?"ON":"OFF")+".";
+  }
+}
+
+$("powerButton").addEventListener("click",()=>{
+  powerOn = !powerOn;
+  update();
+});
+
+$("polarity").addEventListener("change",()=>{
+  polarity = $("polarity").value;
+  update();
+});
+
+$("resetButton").addEventListener("click",()=>{
+  powerOn = false;
+  polarity = "normal";
+  diodeNames.forEach(name => diodePresent[name] = true);
+  update();
+});
+
+buildDiodeControls();
+update();
+</script>
+</body>
+</html>
