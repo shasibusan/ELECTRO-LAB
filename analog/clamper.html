@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shunt Clamper | CIRVEX</title>
+<link rel="stylesheet" href="../css/style.css">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080b20;color:#f3f6ff;font-family:Arial,sans-serif}
+.page{max-width:1200px;margin:auto;padding:28px 20px}
+h1{color:#00d9ff;margin-bottom:8px}
+.subtitle{color:#aab5d0;margin-bottom:25px}
+.panel{background:#111832;border:1px solid #29365d;border-radius:14px;padding:20px;margin-bottom:20px}
+h2{font-size:19px;color:#00d9ff;margin-top:0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.control label{display:block;color:#cbd5f1;margin-bottom:8px;font-size:14px}
+.control input,.control select{width:100%;padding:10px;background:#080f27;border:1px solid #425078;border-radius:7px;color:white}
+.value{color:#00d9ff;font-weight:bold}
+button{background:#00d9ff;color:#071020;border:0;border-radius:7px;padding:10px 18px;font-weight:bold;cursor:pointer}
+button:hover{opacity:.85}
+.diagram{width:100%;max-width:750px;display:block;margin:auto}
+.diagram text{font-family:Arial,sans-serif;fill:#f3f6ff;font-size:13px}
+.wire{stroke:#00d9ff;stroke-width:3;fill:none;stroke-linecap:round}
+.component{stroke:#f3f6ff;stroke-width:2.5;fill:none}
+.node{fill:#00d9ff}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.metric{background:#080f27;border:1px solid #29365d;padding:15px;border-radius:9px}
+.metric small{display:block;color:#aab5d0;margin-bottom:8px}
+.metric strong{color:#b6ff4a;font-size:19px}
+.graph-wrap{width:100%;overflow-x:auto}
+canvas{display:block;width:100%;min-width:650px;height:380px;background:#080f27;border:1px solid #29365d;border-radius:9px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:400px}
+th,td{padding:10px;text-align:center;border-bottom:1px solid #29365d}
+th{color:#00d9ff}
+.note{color:#aab5d0;line-height:1.6;font-size:14px}
+.status{color:#b6ff4a;font-weight:bold}
+@media(max-width:600px){.page{padding:16px 12px}.panel{padding:14px}}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<h1>Shunt Clamper Circuit</h1>
+<p class="subtitle">Study positive and negative clamping with adjustable DC bias and input waveform.</p>
+
+<div class="panel">
+<h2>Circuit Diagram</h2>
+
+<svg class="diagram" viewBox="0 0 700 390">
+<circle cx="85" cy="180" r="35" class="component"/>
+<path d="M65 180 Q75 160 85 180 T105 180" stroke="#b6ff4a" stroke-width="2" fill="none"/>
+<text x="85" y="235" text-anchor="middle">AC Input</text>
+<text x="85" y="250" text-anchor="middle" id="inputLabel">10 V peak</text>
+
+<path d="M85 145 V80 H180" class="wire"/>
+<path d="M85 215 V330 H570" class="wire"/>
+<path d="M180 80 H220 M220 55 V105 M235 55 V105 M235 80 H330" class="component"/>
+<path d="M235 80 H330" class="wire"/>
+<text x="228" y="40" text-anchor="middle">C</text>
+<text x="228" y="125" text-anchor="middle">Capacitor</text>
+
+<path d="M330 80 H570" class="wire"/>
+<circle cx="330" cy="80" r="5" class="node"/>
+<text x="345" y="65">Output (+)</text>
+<path d="M330 80 V125 L315 137 L345 151 L315 165 L345 179 L315 193 L345 207 L330 220 V330" class="component"/>
+<text x="285" y="185" text-anchor="end">RL</text>
+<text x="285" y="202" text-anchor="end">Load</text>
+
+<path d="M570 80 V120" class="wire"/>
+<path id="diodeTriangle" d="M550 145 L590 145 L570 180 Z" fill="#00d9ff" stroke="#00d9ff" stroke-width="2"/>
+<path id="diodeBar" d="M550 184 H590" stroke="#f3f6ff" stroke-width="4"/>
+<path d="M570 184 V220" class="wire"/>
+
+<path d="M545 235 H595 M555 250 H585" class="component"/>
+<path d="M570 220 V235 M570 250 V330" class="wire"/>
+<text x="610" y="242" id="biasLabel">Bias</text>
+<text x="570" y="275" text-anchor="middle" id="polarityLabel">+ DC</text>
+
+<path d="M330 330 H570" class="wire"/>
+<circle cx="570" cy="80" r="5" class="node"/>
+<circle cx="570" cy="330" r="5" class="node"/>
+<text x="455" y="365" text-anchor="middle">Common return</text>
+
+<path d="M570 80 H635" stroke="#b6ff4a" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="640" y="70" text-anchor="end" fill="#b6ff4a">Vo</text>
+</svg>
+
+<p class="note">The capacitor is connected in series with the AC input. The diode and DC bias source are in the shunt branch across the load. The displayed schematic is an educational representation of the selected clamper polarity.</p>
+</div>
+
+<div class="panel">
+<h2>Simulation Controls</h2>
+<div class="controls">
+
+<div class="control">
+<label>Clamper Type</label>
+<select id="type">
+<option value="positive">Positive Shunt Clamper</option>
+<option value="negative">Negative Shunt Clamper</option>
+</select>
+</div>
+
+<div class="control">
+<label>DC Bias</label>
+<select id="bias">
+<option value="none">No Bias</option>
+<option value="positive">Positive Bias</option>
+<option value="negative">Negative Bias</option>
+</select>
+</div>
+
+<div class="control">
+<label>Bias Voltage: <span class="value" id="biasVal">2 V</span></label>
+<input id="biasVoltage" type="range" min="0" max="10" step="0.5" value="2">
+</div>
+
+<div class="control">
+<label>Input Peak Voltage: <span class="value" id="ampVal">10 V</span></label>
+<input id="amplitude" type="range" min="2" max="20" step="1" value="10">
+</div>
+
+<div class="control">
+<label>Frequency: <span class="value" id="freqVal">50 Hz</span></label>
+<input id="frequency" type="range" min="10" max="100" step="5" value="50">
+</div>
+
+<div class="control">
+<label>Load Resistance: <span class="value" id="resVal">10 kÎ©</span></label>
+<input id="resistance" type="range" min="1" max="100" step="1" value="10">
+</div>
+
+</div>
+<br>
+<button onclick="updateSimulation()">Update Simulation</button>
+</div>
+
+<div class="panel">
+<h2>Output Readings</h2>
+<div class="metrics">
+<div class="metric"><small>Input Peak</small><strong id="inputPeak">10 V</strong></div>
+<div class="metric"><small>Output Maximum</small><strong id="maxOutput">10 V</strong></div>
+<div class="metric"><small>Output Minimum</small><strong id="minOutput">-10 V</strong></div>
+<div class="metric"><small>Output Peak-to-Peak</small><strong id="vpp">20 V</strong></div>
+<div class="metric"><small>DC Shift</small><strong id="shift">0 V</strong></div>
+<div class="metric"><small>Diode State</small><strong id="diodeState">ON/OFF</strong></div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Input and Output Waveforms</h2>
+<div class="graph-wrap">
+<canvas id="scope" width="1000" height="420"></canvas>
+</div>
+<p class="note">
+Yellow: Input waveform. Cyan: Clamped output waveform.
+Green dashed line: Ideal clamping level.
+The graph displays two complete input cycles with voltage and phase-angle scales.
+</p>
+</div>
+
+<div class="panel">
+<h2>Waveform Calculation Table</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Angle</th><th>Input (V)</th><th>Output (V)</th></tr></thead>
+<tbody id="tableBody"></tbody>
+</table>
+</div>
+</div>
+
+<div class="panel">
+<h2>Working Principle</h2>
+<p class="note" id="principle">
+A clamper shifts the entire AC waveform upward or downward by adding a DC level. The capacitor stores charge during the diode conduction interval. The diode prevents the output from moving beyond the selected clamp level.
+</p>
+<p class="note">This is an ideal steady-state educational model with an approximate 0.7 V silicon diode drop. It does not model startup charging transients or detailed diode current.</p>
+</div>
+
+</div>
+
+<script>
+const DIODE_DROP = 0.7;
+
+const typeEl = document.getElementById("type");
+const biasEl = document.getElementById("bias");
+const biasVoltageEl = document.getElementById("biasVoltage");
+const amplitudeEl = document.getElementById("amplitude");
+const frequencyEl = document.getElementById("frequency");
+const resistanceEl = document.getElementById("resistance");
+
+function getSettings(){
+    const type = typeEl.value;
+    const bias = biasEl.value;
+    const B = bias === "none" ? 0 : Number(biasVoltageEl.value);
+    const A = Number(amplitudeEl.value);
+    const frequency = Number(frequencyEl.value);
+    const resistance = Number(resistanceEl.value);
+
+    const reference = bias === "positive" ? B :
+                      bias === "negative" ? -B : 0;
+
+    const clampLevel = type === "positive"
+        ? reference - DIODE_DROP
+        : reference + DIODE_DROP;
+
+    const offset = type === "positive"
+        ? A + clampLevel
+        : -A + clampLevel;
+
+    return {type,bias,B,A,frequency,resistance,reference,clampLevel,offset};
+}
+
+function calculateOutput(angle,s){
+    const radians = angle * Math.PI / 180;
+    const input = s.A * Math.sin(radians);
+    const output = input + s.offset;
+    return {input,output};
+}
+
+function updateLabels(s){
+    document.getElementById("biasVal").textContent = s.B + " V";
+    document.getElementById("ampVal").textContent = s.A + " V";
+    document.getElementById("freqVal").textContent = s.frequency + " Hz";
+    document.getElementById("resVal").textContent = s.resistance + " kÎ©";
+    document.getElementById("inputLabel").textContent = s.A + " V peak";
+
+    document.getElementById("biasLabel").textContent =
+        s.bias === "none" ? "No Bias" : s.B + " V";
+
+    document.getElementById("polarityLabel").textContent =
+        s.bias === "positive" ? "+ DC" :
+        s.bias === "negative" ? "âˆ’ DC" : "0 V";
+
+    if(s.type === "positive"){
+        document.getElementById("diodeTriangle").setAttribute("d","M550 145 L590 145 L570 180 Z");
+        document.getElementById("diodeBar").setAttribute("d","M550 184 H590");
+    }else{
+        document.getElementById("diodeTriangle").setAttribute("d","M550 184 L590 184 L570 145 Z");
+        document.getElementById("diodeBar").setAttribute("d","M550 141 H590");
+    }
+}
+
+function updateReadings(s){
+    const maximum = s.A + s.offset;
+    const minimum = -s.A + s.offset;
+    const dcShift = s.offset;
+
+    document.getElementById("inputPeak").textContent = s.A.toFixed(2) + " V";
+    document.getElementById("maxOutput").textContent = maximum.toFixed(2) + " V";
+    document.getElementById("minOutput").textContent = minimum.toFixed(2) + " V";
+    document.getElementById("vpp").textContent = (maximum-minimum).toFixed(2) + " V";
+    document.getElementById("shift").textContent = dcShift.toFixed(2) + " V";
+
+    document.getElementById("diodeState").textContent =
+        "Conducts near " + (s.type === "positive" ? "negative" : "positive") + " peak";
+
+    document.getElementById("principle").textContent =
+        s.type === "positive"
+        ? "In a positive shunt clamper, the negative peak is clamped near " +
+          s.clampLevel.toFixed(2) +
+          " V. The output waveform is shifted upward."
+        : "In a negative shunt clamper, the positive peak is clamped near " +
+          s.clampLevel.toFixed(2) +
+          " V. The output waveform is shifted downward.";
+}
+
+/* IMPROVED OSCILLOSCOPE GRAPH */
+function drawScope(s){
+    const canvas = document.getElementById("scope");
+    const ctx = canvas.getContext("2d");
+
+    const w = canvas.width;
+    const h = canvas.height;
+
+    ctx.clearRect(0,0,w,h);
+
+    const left = 75;
+    const right = 25;
+    const top = 42;
+    const bottom = 55;
+
+    const graphWidth = w-left-right;
+    const graphHeight = h-top-bottom;
+
+    const maximum = s.A+s.offset;
+    const minimum = -s.A+s.offset;
+
+    const range = Math.max(
+        Math.abs(maximum),
+        Math.abs(minimum),
+        Math.abs(s.clampLevel),
+        5
+    )*1.25;
+
+    function xPosition(angle){
+        return left+(angle/720)*graphWidth;
+    }
+
+    function yPosition(voltage){
+        return top+graphHeight/2-(voltage/range)*(graphHeight/2);
+    }
+
+    // Background
+    ctx.fillStyle="#080f27";
+    ctx.fillRect(0,0,w,h);
+
+    // Graph grid
+    ctx.strokeStyle="#263453";
+    ctx.lineWidth=1;
+
+    // Vertical grid lines
+    for(let i=0;i<=8;i++){
+        const x=left+i*graphWidth/8;
+
+        ctx.beginPath();
+        ctx.moveTo(x,top);
+        ctx.lineTo(x,top+graphHeight);
+        ctx.stroke();
+    }
+
+    // Horizontal grid lines
+    for(let i=-4;i<=4;i++){
+        const voltage=(i/4)*range;
+        const y=yPosition(voltage);
+
+        ctx.beginPath();
+        ctx.moveTo(left,y);
+        ctx.lineTo(left+graphWidth,y);
+        ctx.stroke();
+    }
+
+    // Zero voltage axis
+    ctx.strokeStyle="#8190ae";
+    ctx.lineWidth=1.5;
+    ctx.setLineDash([]);
+
+    ctx.beginPath();
+    ctx.moveTo(left,yPosition(0));
+    ctx.lineTo(left+graphWidth,yPosition(0));
+    ctx.stroke();
+
+    // Clamp reference line
+    ctx.strokeStyle="#b6ff4a";
+    ctx.lineWidth=2;
+    ctx.setLineDash([9,6]);
+
+    ctx.beginPath();
+    ctx.moveTo(left,yPosition(s.clampLevel));
+    ctx.lineTo(left+graphWidth,yPosition(s.clampLevel));
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    // Input waveform
+    ctx.strokeStyle="#ffcc55";
+    ctx.lineWidth=2.5;
+    ctx.beginPath();
+
+    for(let i=0;i<=720;i++){
+        const angle=i;
+        const input=s.A*Math.sin(angle*Math.PI/180);
+        const x=xPosition(angle);
+        const y=yPosition(input);
+
+        if(i===0)ctx.moveTo(x,y);
+        else ctx.lineTo(x,y);
+    }
+
+    ctx.stroke();
+
+    // Output waveform
+    ctx.strokeStyle="#00d9ff";
+    ctx.lineWidth=3;
+    ctx.beginPath();
+
+    for(let i=0;i<=720;i++){
+        const result=calculateOutput(i,s);
+        const x=xPosition(i);
+        const y=yPosition(result.output);
+
+        if(i===0)ctx.moveTo(x,y);
+        else ctx.lineTo(x,y);
+    }
+
+    ctx.stroke();
+
+    // Voltage labels
+    ctx.fillStyle="#aab5d0";
+    ctx.font="12px Arial";
+    ctx.textAlign="right";
+
+    for(let i=-4;i<=4;i++){
+        const voltage=(i/4)*range;
+        ctx.fillText(
+            voltage.toFixed(1)+" V",
+            left-10,
+            yPosition(voltage)+4
+        );
+    }
+
+    // Phase-angle labels
+    ctx.textAlign="center";
+
+    for(let i=0;i<=8;i++){
+        const angle=i*90;
+        ctx.fillText(
+            angle+"Â°",
+            xPosition(angle),
+            top+graphHeight+22
+        );
+    }
+
+    // Axis titles
+    ctx.save();
+    ctx.translate(17,top+graphHeight/2);
+    ctx.rotate(-Math.PI/2);
+    ctx.fillStyle="#f3f6ff";
+    ctx.textAlign="center";
+    ctx.font="13px Arial";
+    ctx.fillText("Voltage (V)",0,0);
+    ctx.restore();
+
+    ctx.fillStyle="#f3f6ff";
+    ctx.textAlign="center";
+    ctx.fillText(
+        "Phase Angle",
+        left+graphWidth/2,
+        h-8
+    );
+
+    // Legend
+    ctx.textAlign="left";
+    ctx.font="13px Arial";
+
+    ctx.fillStyle="#ffcc55";
+    ctx.fillText("â” Input",left+5,23);
+
+    ctx.fillStyle="#00d9ff";
+    ctx.fillText("â” Output",left+105,23);
+
+    ctx.fillStyle="#b6ff4a";
+    ctx.fillText("â”… Clamp Level",left+220,23);
+
+    // Clamp level label
+    ctx.fillStyle="#b6ff4a";
+    ctx.textAlign="right";
+    ctx.fillText(
+        "Clamp: "+s.clampLevel.toFixed(2)+" V",
+        left+graphWidth-5,
+        yPosition(s.clampLevel)-8
+    );
+}
+
+function updateTable(s){
+    const tbody=document.getElementById("tableBody");
+    tbody.innerHTML="";
+
+    for(let angle=0;angle<=360;angle+=30){
+        const result=calculateOutput(angle,s);
+        const row=document.createElement("tr");
+
+        [angle+"Â°",result.input.toFixed(2)+" V",result.output.toFixed(2)+" V"]
+        .forEach(value=>{
+            const cell=document.createElement("td");
+            cell.textContent=value;
+            row.appendChild(cell);
+        });
+
+        tbody.appendChild(row);
+    }
+}
+
+function updateSimulation(){
+    const s=getSettings();
+
+    updateLabels(s);
+    updateReadings(s);
+    drawScope(s);
+    updateTable(s);
+}
+
+[typeEl,biasEl,biasVoltageEl,amplitudeEl,frequencyEl,resistanceEl]
+.forEach(element=>{
+    element.addEventListener("input",updateSimulation);
+    element.addEventListener("change",updateSimulation);
+});
+
+updateSimulation();
+</script>
+</body>
+</html>
+
+

@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Analog Laboratory | ElectroLab</title>
+<title>Analog Laboratory | CIRVEX</title>
 <link rel="stylesheet" href="../css/style.css">
 
 <style>
@@ -105,7 +105,10 @@ body {
 }
 
 .lab-card a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
     margin-top: auto;
     padding: 12px 16px;
     background: #00D9FF;
@@ -114,7 +117,7 @@ body {
     border-radius: 9px;
     font-weight: bold;
     text-align: center;
-    transition: 0.2s;
+    transition: 0.25s;
 }
 
 .lab-card a:hover {
@@ -122,11 +125,40 @@ body {
     color: white;
 }
 
-.back-link {
+.arrow {
     display: inline-block;
+    font-size: 19px;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+}
+
+.lab-card a:hover .arrow {
+    transform: translateX(6px);
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
     margin-top: 30px;
     color: #00D9FF;
     text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.back-link:hover {
+    color: #A855F7;
+}
+
+.back-arrow {
+    display: inline-block;
+    font-size: 21px;
+    transition: transform 0.3s ease;
+}
+
+.back-link:hover .back-arrow {
+    transform: translateX(-6px);
 }
 
 footer {
@@ -140,6 +172,7 @@ footer {
     .analog-hero {
         padding-top: 45px;
     }
+
     .experiments {
         padding-left: 17px;
         padding-right: 17px;
@@ -151,7 +184,7 @@ footer {
 <body>
 
 <header class="navbar">
-    <a href="../index.html" class="logo">Electro<span>Lab.</span></a>
+    <a href="../index.html" class="logo">CIRVEX</a>
     <nav>
         <a href="../index.html">Home</a>
         <a href="index.html">Analog Lab</a>
@@ -161,7 +194,7 @@ footer {
 </header>
 
 <section class="analog-hero">
-    <p class="eyebrow">ELECTRONICS • VIRTUAL LABORATORY</p>
+    <p class="eyebrow">ELECTRONICS - VIRTUAL LABORATORY</p>
     <h1>Analog Laboratory</h1>
     <p>Discover analog electronics through interactive circuit construction, real-time calculations, waveform visualization and virtual experiments.</p>
 </section>
@@ -170,138 +203,155 @@ footer {
 
 <h2 class="section-heading">Explore Analog Experiments</h2>
 
+<!-- 01 RESISTOR AND LED CIRCUITS -->
 <section class="experiment-group">
-<h3 class="group-title">01 · Resistor and LED Circuits</h3>
+<h3 class="group-title">01 - Resistor and LED Circuits</h3>
+
 <div class="lab-grid">
 
 <article class="lab-card">
 <p class="card-tag">RESISTOR CIRCUIT</p>
 <h3>Resistors in Series</h3>
-<p>Explore equivalent resistance, voltage distribution and circuit current in series-connected resistors.</p>
-<a href="resistors-series.html">Open Simulator →</a>
+<p>Explore equivalent resistance, voltage distribution and circuit current in series-connected resistors with an LED.</p>
+<a href="resistors-series.html">Open Simulator <span class="arrow">→</span></a>
 </article>
 
 <article class="lab-card">
 <p class="card-tag">RESISTOR CIRCUIT</p>
 <h3>Resistors in Parallel</h3>
-<p>Understand equivalent resistance, branch currents and voltage in parallel circuits.</p>
-<a href="resistors-parallel.html">Open Simulator →</a>
+<p>Understand equivalent resistance, branch currents and voltage in parallel circuits with an LED.</p>
+<a href="resistors-parallel.html">Open Simulator <span class="arrow">→</span></a>
 </article>
 
 <article class="lab-card">
 <p class="card-tag">LED CIRCUIT</p>
 <h3>LED in Series</h3>
 <p>Study series LED connections, current limiting and voltage distribution.</p>
-<a href="led-series.html">Open Simulator →</a>
+<a href="led-series.html">Open Simulator <span class="arrow">→</span></a>
 </article>
 
 <article class="lab-card">
 <p class="card-tag">LED CIRCUIT</p>
 <h3>LED in Parallel</h3>
 <p>Explore parallel LED branches, current distribution and circuit behaviour.</p>
-<a href="led-parallel.html">Open Simulator →</a>
+<a href="led-parallel.html">Open Simulator <span class="arrow">→</span></a>
 </article>
 
 <article class="lab-card">
-<p class="card-tag">COMBINATION CIRCUIT</p>
-<h3>Resistor and LED Combinations</h3>
-<p>Build mixed series-parallel resistor and LED circuits and observe their electrical behaviour.</p>
-<a href="combination-circuits.html">Open Simulator →</a>
+<p class="card-tag">BATTERY CIRCUIT</p>
+<h3>Batteries in Series</h3>
+<p>Explore how two batteries connected in series increase the total voltage and operate a resistor and LED.</p>
+<a href="batteries-series.html">Open Simulator <span class="arrow">→</span></a>
+</article>
+
+<article class="lab-card">
+<p class="card-tag">BATTERY CIRCUIT</p>
+<h3>Batteries in Parallel</h3>
+<p>Understand parallel battery connections, constant voltage and equal current sharing through a resistor and LED.</p>
+<a href="batteries-parallel.html">Open Simulator <span class="arrow">→</span></a>
 </article>
 
 </div>
 </section>
 
+<!-- 02 WHEATSTONE BRIDGE -->
 <section class="experiment-group">
-<h3 class="group-title">02 · Wheatstone Bridge</h3>
+<h3 class="group-title">02 - Wheatstone Bridge</h3>
+
 <div class="lab-grid">
 
 <article class="lab-card">
 <p class="card-tag">BRIDGE CIRCUIT</p>
 <h3>Diode Wheatstone Bridge</h3>
-<p>Explore the four-diode bridge, forward and reverse bias, balanced operation and indicator response.</p>
-<a href="wheatstone-bridge.html">Open Simulator →</a>
+<p>Explore the four-diode bridge, forward and reverse bias, complete operation and indicator response.</p>
+<a href="wheatstone-bridge.html">Open Simulator <span class="arrow">→</span></a>
 </article>
 
 </div>
 </section>
 
+<!-- 03 WAVE SHAPING -->
 <section class="experiment-group">
-<h3 class="group-title">03 · Wave Shaping and Diode Circuits</h3>
+<h3 class="group-title">03 - Wave Shaping and Diode Circuits</h3>
+
 <div class="lab-grid">
 
 <article class="lab-card">
 <p class="card-tag">CLIPPER CIRCUIT</p>
 <h3>Series Clipper</h3>
 <p>Investigate positive and negative series clipping with waveform visualization.</p>
-<a href="series-clipper.html">Open Simulator →</a>
+<a href="series-clipper.html">Open Simulator <span class="arrow">→</span></a>
 </article>
 
 <article class="lab-card">
 <p class="card-tag">CLIPPER CIRCUIT</p>
 <h3>Shunt Clipper</h3>
 <p>Study positive and negative shunt clipping and observe output waveforms.</p>
-<a href="shunt-clipper.html">Open Simulator →</a>
+<a href="shunt-clipper.html">Open Simulator <span class="arrow">→</span></a>
 </article>
 
 <article class="lab-card">
 <p class="card-tag">CLAMPER CIRCUIT</p>
 <h3>Series Clamper</h3>
 <p>Explore positive and negative series clamping and DC level shifting.</p>
-<a href="series-clamper.html">Open Simulator →</a>
+<a href="series-clamper.html">Open Simulator <span class="arrow">→</span></a>
 </article>
 
 <article class="lab-card">
 <p class="card-tag">CLAMPER CIRCUIT</p>
 <h3>Shunt Clamper</h3>
 <p>Understand positive and negative shunt clamper operation and waveform changes.</p>
-<a href="shunt-clamper.html">Open Simulator →</a>
+<a href="shunt-clamper.html">Open Simulator <span class="arrow">→</span></a>
 </article>
 
 <article class="lab-card">
 <p class="card-tag">VOLTAGE MULTIPLIER</p>
 <h3>Voltage Doubler</h3>
 <p>Explore capacitor-diode voltage multiplication and output voltage behaviour.</p>
-<a href="voltage-doubler.html">Open Simulator →</a>
+<a href="voltage-doubler.html">Open Simulator <span class="arrow">→</span></a>
 </article>
 
 <article class="lab-card">
 <p class="card-tag">VOLTAGE MULTIPLIER</p>
 <h3>Voltage Tripler</h3>
 <p>Understand multi-stage voltage multiplication using diodes and capacitors.</p>
-<a href="voltage-tripler.html">Open Simulator →</a>
+<a href="voltage-tripler.html">Open Simulator <span class="arrow">→</span></a>
 </article>
 
 <article class="lab-card">
 <p class="card-tag">ZENER DIODE</p>
 <h3>Zener Diode</h3>
 <p>Investigate forward and reverse bias characteristics and voltage regulation.</p>
-<a href="zener-diode.html">Open Simulator →</a>
+<a href="zener-diode.html">Open Simulator <span class="arrow">→</span></a>
 </article>
 
 </div>
 </section>
 
+<!-- 04 REGULATED POWER SUPPLY -->
 <section class="experiment-group">
-<h3 class="group-title">04 · Regulated DC Power Supply</h3>
+<h3 class="group-title">04 - Regulated DC Power Supply</h3>
+
 <div class="lab-grid">
 
 <article class="lab-card">
 <p class="card-tag">POWER SUPPLY</p>
 <h3>Regulated DC Power Supply</h3>
 <p>Simulate the complete AC-to-DC conversion process, from a 230 V AC input to a regulated 5 V DC output.</p>
-<a href="regulated-power-supply.html">Open Simulator →</a>
+<a href="regulated-power-supply.html">Open Simulator <span class="arrow">→</span></a>
 </article>
 
 </div>
 </section>
 
-<a class="back-link" href="../index.html">← Back to ElectroLab Home</a>
+<a class="back-link" href="../index.html">
+    <span class="back-arrow">←</span> Back to CIRVEX Home
+</a>
 
 </main>
 
 <footer>
-<p>ElectroLab © 2026 | Interactive Electronics Virtual Laboratory</p>
+<p>CIRVEX (c) 2026 | Interactive Electronics Virtual Laboratory</p>
 </footer>
 
 </body>
