@@ -33,7 +33,7 @@ app.innerHTML = `
 <div class="wave-wrap">
 <nav style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
 <a href="index.html" style="color:#00d9ff;text-decoration:none"><- Analog Laboratory</a>
-<a href="../index.html" style="color:#00d9ff;text-decoration:none">CIRVEX Home</a>
+<a href="../index.html" style="color:#00d9ff;text-decoration:none">SPICEGRID Home</a>
 </nav>
 
 <h1 id="pageTitle"></h1>
