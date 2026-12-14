@@ -117,7 +117,7 @@ fill="#00d9ff" stroke="#00d9ff" stroke-width="2"/>
 
 <!-- Output terminals -->
 <text x="665" y="85">+</text>
-<text x="665" y="365">âˆ’</text>
+<text x="665" y="365">&minus;</text>
 <text x="705" y="175" text-anchor="middle">DC Output</text>
 
 <!-- Reference labels -->
@@ -202,10 +202,10 @@ Yellow: AC input. Cyan: voltage at the D1/D2 junction. Green: voltage across C2.
 <div class="panel">
 <h2>Diode and Capacitor Operation</h2>
 <div class="states">
-<div class="state">D1 â€“ Negative half-cycle<strong id="d1State">Conducting</strong></div>
-<div class="state">D2 â€“ Positive half-cycle<strong id="d2State">Conducting</strong></div>
-<div class="state">C1 â€“ Series capacitor<strong id="c1State">Charging</strong></div>
-<div class="state">C2 â€“ Output capacitor<strong id="c2State">Charging</strong></div>
+<div class="state">D1 &ndash; Negative half-cycle<strong id="d1State">Conducting</strong></div>
+<div class="state">D2 &ndash; Positive half-cycle<strong id="d2State">Conducting</strong></div>
+<div class="state">C1 &ndash; Series capacitor<strong id="c1State">Charging</strong></div>
+<div class="state">C2 &ndash; Output capacitor<strong id="c2State">Charging</strong></div>
 </div>
 <p class="note" id="working"></p>
 </div>
@@ -215,10 +215,10 @@ Yellow: AC input. Cyan: voltage at the D1/D2 junction. Green: voltage across C2.
 <div class="panel">
 <h2>Working Principle</h2>
 <p class="note">
-<strong>Negative half-cycle:</strong> D1 becomes forward biased. The junction is clamped near the common return, and C1 charges to approximately Vm âˆ’ Vd.
+<strong>Negative half-cycle:</strong> D1 becomes forward biased. The junction is clamped near the common return, and C1 charges to approximately Vm &minus; Vd.
 </p>
 <p class="note">
-<strong>Positive half-cycle:</strong> The input voltage adds to the voltage stored in C1. The junction rises towards 2Vm âˆ’ Vd. D2 becomes forward biased and charges C2 to approximately 2Vm âˆ’ 2Vd.
+<strong>Positive half-cycle:</strong> The input voltage adds to the voltage stored in C1. The junction rises towards 2Vm &minus; Vd. D2 becomes forward biased and charges C2 to approximately 2Vm &minus; 2Vd.
 </p>
 <p class="note">
 The output is measured across C2. This is a simplified no-load model. In a real circuit, the output may have ripple and will decrease under load.
@@ -437,12 +437,12 @@ function updateTable(s){
 
  const rows=[
   ["Input peak voltage","Vm",s.Vm,"V"],
-  ["C1 charging voltage","Vm âˆ’ Vd",s.vC1,"V"],
-  ["D2 charging peak","2Vm âˆ’ Vd",2*s.Vm-s.Vd,"V"],
-  ["C2 output voltage","2Vm âˆ’ 2Vd",s.vOut,"V"],
-  ["C1 stored charge","C1 Ã— VC1",q1*1000000,"ÂµC"],
-  ["C2 stored charge","C2 Ã— Vout",q2*1000000,"ÂµC"],
-  ["C2 stored energy","Â½ Ã— C2 Ã— VoutÂ²",s.storedEnergy*1000,"mJ"]
+  ["C1 charging voltage","Vm &minus; Vd",s.vC1,"V"],
+  ["D2 charging peak","2Vm &minus; Vd",2*s.Vm-s.Vd,"V"],
+  ["C2 output voltage","2Vm &minus; 2Vd",s.vOut,"V"],
+  ["C1 stored charge","C1 &times; VC1",q1*1000000,"ÂµC"],
+  ["C2 stored charge","C2 &times; Vout",q2*1000000,"ÂµC"],
+  ["C2 stored energy","Â½ &times; C2 &times; Vout&sup2;",s.storedEnergy*1000,"mJ"]
  ];
 
  const tbody=document.getElementById("tableBody");

@@ -72,7 +72,7 @@ Voltage of Each Battery (V)
 
 <div class="control">
 <label for="resistorNum">
-Series Resistance (Î©)
+Series Resistance (&Omega;)
 <input id="resistorNum" type="number" min="10" max="2200" step="10" value="220">
 </label>
 <input id="resistor" type="range" min="10" max="2200" step="10" value="220">
@@ -159,7 +159,7 @@ LED
 
 <g fill="#eaf2ff" font-size="14" font-weight="bold">
 <text x="82" y="150">+</text>
-<text x="82" y="170">âˆ’</text>
+<text x="82" y="170">&minus;</text>
 <text x="190" y="160">BATTERY 1</text>
 </g>
 
@@ -171,7 +171,7 @@ LED
 
 <g fill="#eaf2ff" font-size="14" font-weight="bold">
 <text x="82" y="250">+</text>
-<text x="82" y="270">âˆ’</text>
+<text x="82" y="270">&minus;</text>
 <text x="190" y="260">BATTERY 2</text>
 </g>
 
@@ -262,10 +262,10 @@ the circuit.
 <div class="equation">
 <strong>Formulas</strong><br>
 Total voltage: V = V1 + V2<br>
-Resistor voltage: VR = V âˆ’ Vf<br>
-Current: I = (V âˆ’ Vf) / R<br>
-Resistor power: PR = IÂ²R<br>
-LED power: PLED = Vf Ã— I
+Resistor voltage: VR = V &minus; Vf<br>
+Current: I = (V &minus; Vf) / R<br>
+Resistor power: PR = I&sup2;R<br>
+LED power: PLED = Vf &times; I
 </div>
 </section>
 
@@ -372,13 +372,13 @@ function update(){
         `<strong>Step 1: Total battery voltage</strong><br>
         V = ${fmt(cell,2)} + ${fmt(cell,2)} = ${fmt(totalV,2)} V<br><br>
         <strong>Step 2: Voltage across resistor</strong><br>
-        VR = V âˆ’ Vf = ${fmt(totalV,2)} âˆ’ ${fmt(vf,2)} = ${fmt(resistorV,2)} V<br><br>
+        VR = V &minus; Vf = ${fmt(totalV,2)} &minus; ${fmt(vf,2)} = ${fmt(resistorV,2)} V<br><br>
         <strong>Step 3: Circuit current</strong><br>
         I = VR / R = ${fmt(resistorV,2)} / ${fmt(R,2)} = ${fmt(current*1000,3)} mA<br><br>
         <strong>Step 4: Resistor power</strong><br>
-        PR = IÂ²R = ${fmt(resistorPower,5)} W<br><br>
+        PR = I&sup2;R = ${fmt(resistorPower,5)} W<br><br>
         <strong>Step 5: LED power</strong><br>
-        PLED = Vf Ã— I = ${fmt(ledPower,5)} W`;
+        PLED = Vf &times; I = ${fmt(ledPower,5)} W`;
 
     $("observation").textContent=ledOn
         ? `Two ${fmt(cell,2)} V batteries connected in series produce ${fmt(totalV,2)} V. The LED is ON and the circuit current is ${fmt(current*1000,3)} mA.`

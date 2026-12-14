@@ -130,58 +130,8 @@ h1 {
     transition: transform .3s ease;
 }
 
-.open-btn:hover .arrow,
-.experiment a:hover .arrow {
+.open-btn:hover .arrow {
     transform: translateX(6px);
-}
-
-.experiment-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
-    gap: 14px;
-}
-
-.experiment {
-    background: #111831;
-    border: 1px solid #29385f;
-    padding: 17px;
-    border-radius: 12px;
-    transition: .2s;
-}
-
-.experiment:hover {
-    border-color: #00d9ff;
-    transform: translateY(-3px);
-}
-
-.experiment h3 {
-    margin: 0 0 8px;
-    font-size: 16px;
-}
-
-.experiment p {
-    font-size: 13px;
-    color: #aab5d1;
-    line-height: 1.5;
-}
-
-.experiment a {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    color: #00d9ff;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
-    margin-top: 8px;
-}
-
-.digital .experiment:hover {
-    border-color: #a855f7;
-}
-
-.digital .experiment a {
-    color: #c49aff;
 }
 
 .footer {
@@ -217,7 +167,6 @@ h1 {
     </p>
 </header>
 
-<!-- MAIN CATEGORIES -->
 <h2 class="section-title">Choose Your Laboratory</h2>
 
 <div class="category-grid">
@@ -246,134 +195,6 @@ h1 {
         <a class="open-btn digital-btn" href="digital/index.html">
             Open Digital Laboratory <span class="arrow">&rarr;</span>
         </a>
-    </div>
-
-</div>
-
-<!-- ANALOG EXPERIMENTS -->
-<h2 class="section-title">Analog Experiments</h2>
-
-<div class="experiment-grid">
-
-    <div class="experiment">
-        <h3>01. Resistors in Series</h3>
-        <p>Study equivalent resistance, voltage division and current.</p>
-        <a href="analog/resistors-series.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="experiment">
-        <h3>02. Resistors in Parallel</h3>
-        <p>Study branch currents and equivalent resistance.</p>
-        <a href="analog/resistors-parallel.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="experiment">
-        <h3>03. LED in Series</h3>
-        <p>Study LED current and forward voltage.</p>
-        <a href="analog/led-series.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="experiment">
-        <h3>04. LED in Parallel</h3>
-        <p>Study current distribution across LED branches.</p>
-        <a href="analog/led-parallel.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="experiment">
-        <h3>05. Batteries in Series</h3>
-        <p>Study the addition of battery voltages.</p>
-        <a href="analog/batteries-series.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="experiment">
-        <h3>06. Batteries in Parallel</h3>
-        <p>Study parallel battery connections.</p>
-        <a href="analog/batteries-parallel.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="experiment">
-        <h3>07. Wheatstone Bridge</h3>
-        <p>Study bridge balance and unbalanced conditions.</p>
-        <a href="analog/wheatstone-bridge.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="experiment">
-        <h3>08. Series Clipper</h3>
-        <p>Explore positive and negative clipping with bias.</p>
-        <a href="analog/series-clipper.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="experiment">
-        <h3>09. Shunt Clipper</h3>
-        <p>Explore positive and negative shunt clipping.</p>
-        <a href="analog/shunt-clipper.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="experiment">
-        <h3>10. Simple Clamper</h3>
-        <p>Study waveform clamping and DC level shifting.</p>
-        <a href="analog/simple-clamper.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="experiment">
-        <h3>11. Dual Combination Clipper</h3>
-        <p>Study positive and negative clipping levels.</p>
-        <a href="analog/dual-combination-clipper.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="experiment">
-        <h3>12. Voltage Doubler</h3>
-        <p>Study voltage multiplication using diodes and capacitors.</p>
-        <a href="analog/voltage-doubler.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="experiment">
-        <h3>13. Voltage Tripler</h3>
-        <p>Study three-stage voltage multiplication.</p>
-        <a href="analog/voltage-tripler.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="experiment">
-        <h3>14. Zener Diode</h3>
-        <p>Study forward bias, reverse bias and voltage regulation.</p>
-        <a href="analog/zener-diode.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="experiment">
-        <h3>15. Regulated DC Power Supply</h3>
-        <p>Explore rectification, filtering and voltage regulation.</p>
-        <a href="analog/regulated-power-supply.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-</div>
-
-<!-- DIGITAL EXPERIMENTS -->
-<h2 class="section-title">Digital Experiments</h2>
-
-<div class="experiment-grid digital">
-
-    <div class="experiment">
-        <h3>01. Logic Gates Using Switches</h3>
-        <p>Explore basic logic gates using interactive switches.</p>
-        <a href="digital/logic-switches.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="experiment">
-        <h3>02. Logic Gates Using Transistors</h3>
-        <p>Study transistor-based logic gate circuits.</p>
-        <a href="digital/transistor-gates.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="experiment">
-        <h3>03. 3-Variable Karnaugh Map</h3>
-        <p>Explore truth tables, K-map grouping and simplified Boolean expressions.</p>
-        <a href="digital/logic-ics.html">Start Simulation <span class="arrow">&rarr;</span></a>
-    </div>
-
-    <div class="experiment">
-        <h3>04. 4-Variable Boolean Logic Lab</h3>
-        <p>Implement Boolean functions using universal gate ICs.</p>
-        <a href="digital/universal-gates.html">Start Simulation <span class="arrow">&rarr;</span></a>
     </div>
 
 </div>

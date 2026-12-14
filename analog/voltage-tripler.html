@@ -121,7 +121,7 @@ fill="#00d9ff" stroke="#00d9ff" stroke-width="2"/>
 <circle cx="470" cy="345" r="5" class="node"/>
 
 <text x="485" y="100">+</text>
-<text x="485" y="350">âˆ’</text>
+<text x="485" y="350">&minus;</text>
 <text x="515" y="210" text-anchor="middle">DC</text>
 <text x="515" y="230" text-anchor="middle">Output</text>
 
@@ -205,9 +205,9 @@ Yellow: AC input. Green: DC output. The output increases progressively through s
 <div class="panel">
 <h2>Diode and Capacitor Operation</h2>
 <div class="states">
-<div class="state">D1 â€“ First charging stage<strong id="d1State">Conducting</strong></div>
-<div class="state">D2 â€“ Second charging stage<strong id="d2State">Conducting</strong></div>
-<div class="state">D3 â€“ Third charging stage<strong id="d3State">Conducting</strong></div>
+<div class="state">D1 &ndash; First charging stage<strong id="d1State">Conducting</strong></div>
+<div class="state">D2 &ndash; Second charging stage<strong id="d2State">Conducting</strong></div>
+<div class="state">D3 &ndash; Third charging stage<strong id="d3State">Conducting</strong></div>
 <div class="state">Capacitors<strong id="capState">Charging</strong></div>
 </div>
 <p class="note" id="working"></p>
@@ -435,7 +435,7 @@ function drawGraph(s){
 
  ctx.fillStyle="#b6ff4a";
  ctx.textAlign="right";
- ctx.fillText("Vout â‰ˆ "+s.vOut.toFixed(2)+" V",left+gw-5,Y(previous)-10);
+ ctx.fillText("Vout &asymp; "+s.vOut.toFixed(2)+" V",left+gw-5,Y(previous)-10);
 }
 
 function updateTable(s){
@@ -445,16 +445,16 @@ function updateTable(s){
 
  const rows=[
   ["Input peak voltage","Vm",s.Vm,"V"],
-  ["C1 charging voltage","Vm âˆ’ Vd",s.vC1,"V"],
-  ["C2 charging voltage","Vm âˆ’ 2Vd",s.vC2,"V"],
-  ["C3 charging voltage","Vm âˆ’ 2Vd",s.vC3,"V"],
-  ["Ideal tripler output","3 Ã— Vm",s.ideal,"V"],
-  ["Practical output","3Vm âˆ’ 3Vd",s.vOut,"V"],
-  ["C1 stored charge","C1 Ã— VC1",q1*1000000,"ÂµC"],
-  ["C2 stored charge","C2 Ã— VC2",q2*1000000,"ÂµC"],
-  ["C3 stored charge","C3 Ã— VC3",q3*1000000,"ÂµC"],
+  ["C1 charging voltage","Vm &minus; Vd",s.vC1,"V"],
+  ["C2 charging voltage","Vm &minus; 2Vd",s.vC2,"V"],
+  ["C3 charging voltage","Vm &minus; 2Vd",s.vC3,"V"],
+  ["Ideal tripler output","3 &times; Vm",s.ideal,"V"],
+  ["Practical output","3Vm &minus; 3Vd",s.vOut,"V"],
+  ["C1 stored charge","C1 &times; VC1",q1*1000000,"ÂµC"],
+  ["C2 stored charge","C2 &times; VC2",q2*1000000,"ÂµC"],
+  ["C3 stored charge","C3 &times; VC3",q3*1000000,"ÂµC"],
   ["Equivalent capacitance","1/(1/C1 + 1/C2 + 1/C3)",s.Ceq,"ÂµF"],
-  ["Stored energy estimate","Â½ Ã— Ceq Ã— VoutÂ²",s.storedEnergy*1000,"mJ"]
+  ["Stored energy estimate","Â½ &times; Ceq &times; Vout&sup2;",s.storedEnergy*1000,"mJ"]
  ];
 
  const tbody=document.getElementById("tableBody");

@@ -106,21 +106,21 @@ LED Forward Voltage (V)
 </div>
 
 <div class="control">
-<label for="r1">Branch 1 Resistor (Î©)
+<label for="r1">Branch 1 Resistor (&Omega;)
 <input id="r1Num" type="number" min="10" max="2200" value="330">
 </label>
 <input id="r1" type="range" min="10" max="2200" value="330">
 </div>
 
 <div class="control">
-<label for="r2">Branch 2 Resistor (Î©)
+<label for="r2">Branch 2 Resistor (&Omega;)
 <input id="r2Num" type="number" min="10" max="2200" value="330">
 </label>
 <input id="r2" type="range" min="10" max="2200" value="330">
 </div>
 
 <div class="control">
-<label for="r3">Branch 3 Resistor (Î©)
+<label for="r3">Branch 3 Resistor (&Omega;)
 <input id="r3Num" type="number" min="10" max="2200" value="330">
 </label>
 <input id="r3" type="range" min="10" max="2200" value="330">
@@ -320,10 +320,10 @@ Green particles represent conventional current flow. They split into the three b
 
 <div class="equation">
 <strong>Formulas</strong><br>
-Branch current: I = (Vs âˆ’ Vf) / R<br>
+Branch current: I = (Vs &minus; Vf) / R<br>
 Total current: It = I1 + I2 + I3<br>
-Resistor power: PR = IÂ²R<br>
-LED power: PLED = Vf Ã— I
+Resistor power: PR = I&sup2;R<br>
+LED power: PLED = Vf &times; I
 </div>
 </section>
 
@@ -465,8 +465,8 @@ function update() {
                 : "OFF";
 
         html += `<strong>Branch ${i+1}:</strong> ${on ? "Enabled" : "Disabled"}<br>`;
-        html += `R${i+1} = ${r} Î©<br>`;
-        html += `I${i+1} = (${fmt(vs)} âˆ’ ${fmt(vf)}) / ${r} = ${fmt(current*1000,2)} mA<br>`;
+        html += `R${i+1} = ${r} &Omega;<br>`;
+        html += `I${i+1} = (${fmt(vs)} &minus; ${fmt(vf)}) / ${r} = ${fmt(current*1000,2)} mA<br>`;
         html += `Resistor power = ${fmt(pr,4)} W<br>`;
         html += `LED power = ${fmt(pLed,4)} W<br><br>`;
     });

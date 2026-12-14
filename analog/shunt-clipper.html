@@ -155,7 +155,7 @@ The input signal passes through the series resistor RL. The diode is connected i
 </div>
 
 <div class="control">
-<label>Series Resistance: <span class="value" id="resVal">1 kÎ©</span></label>
+<label>Series Resistance: <span class="value" id="resVal">1 k&Omega;</span></label>
 <input id="resistance" type="range" min="1" max="100" step="1" value="1">
 </div>
 
@@ -305,7 +305,7 @@ function updateLabels(s) {
         s.frequency + " Hz";
 
     document.getElementById("resVal").textContent =
-        s.resistance + " kÎ©";
+        s.resistance + " k&Omega;";
 
     document.getElementById("inputLabel").textContent =
         s.A.toFixed(1) + " V peak";
@@ -319,7 +319,7 @@ function updateLabels(s) {
         s.bias === "positive"
             ? "+ DC"
             : s.bias === "negative"
-                ? "âˆ’ DC"
+                ? "&minus; DC"
                 : "0 V";
 
     const battery = document.getElementById("biasBattery");
@@ -563,7 +563,7 @@ function drawScope(s) {
 
     for (let i = 0; i <= 8; i++) {
         ctx.fillText(
-            i * 90 + "Â°",
+            i * 90 + "&deg;",
             left + i * graphWidth / 8,
             top + graphHeight + 22
         );
@@ -615,7 +615,7 @@ function updateTable(s) {
         const row = document.createElement("tr");
 
         const values = [
-            angle + "Â°",
+            angle + "&deg;",
             result.input.toFixed(2) + " V",
             result.output.toFixed(2) + " V",
             result.diodeOn ? "ON" : "OFF"

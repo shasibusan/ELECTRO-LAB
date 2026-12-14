@@ -171,15 +171,15 @@ svg{width:100%;height:auto}
         <input type="number" id="vf" min="1" max="3.5" step="0.1" value="2">
     </div>
     <div>
-        <label>R1 Resistance (Î©)</label>
+        <label>R1 Resistance (&Omega;)</label>
         <input type="number" id="r1" min="10" max="5000" value="100">
     </div>
     <div>
-        <label>R2 Resistance (Î©)</label>
+        <label>R2 Resistance (&Omega;)</label>
         <input type="number" id="r2" min="10" max="5000" value="200">
     </div>
     <div>
-        <label>R3 Resistance (Î©)</label>
+        <label>R3 Resistance (&Omega;)</label>
         <input type="number" id="r3" min="10" max="5000" value="300">
     </div>
 </div>
@@ -188,7 +188,7 @@ svg{width:100%;height:auto}
 <div class="panel">
 <h2>Live Calculations</h2>
 <div class="grid">
-    <div class="reading">Equivalent Resistance: <b id="rt">54.55 Î©</b></div>
+    <div class="reading">Equivalent Resistance: <b id="rt">54.55 &Omega;</b></div>
     <div class="reading">Voltage across Network: <b id="vr">10 V</b></div>
     <div class="reading">LED Voltage: <b id="vled">2 V</b></div>
     <div class="reading">Total Current: <b id="it">183.33 mA</b></div>
@@ -209,7 +209,7 @@ svg{width:100%;height:auto}
 <p>Branch current: I1 = V/R1, I2 = V/R2, I3 = V/R3</p>
 <p>Total current: I<sub>T</sub> = I1 + I2 + I3</p>
 <p>LED current: I<sub>LED</sub> = I<sub>T</sub></p>
-<p>Power: P = IÂ²R</p>
+<p>Power: P = I&sup2;R</p>
 </div>
 
 </div>
@@ -254,7 +254,7 @@ function calculate(){
     const fmt=n=>Number(n.toFixed(3));
 
     document.getElementById("rt").textContent=
-        Number.isFinite(Rt)?fmt(Rt)+" Î©":"â€”";
+        Number.isFinite(Rt)?fmt(Rt)+" &Omega;":"â€”";
     document.getElementById("vr").textContent=fmt(networkVoltage)+" V";
     document.getElementById("vled").textContent=ledOn?Vf+" V":"0 V";
 

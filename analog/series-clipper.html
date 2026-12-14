@@ -172,7 +172,7 @@ positive bias and negative bias.
  min="10" max="100" step="5" value="50">
 
 <label for="angle">
- Waveform Position <span class="value" id="angleLabel">90Â°</span>
+ Waveform Position <span class="value" id="angleLabel">90&deg;</span>
 </label>
 <input id="angle" type="range"
  min="0" max="360" step="1" value="90">
@@ -183,7 +183,7 @@ positive bias and negative bias.
 <div class="panel">
 <h3>Instantaneous Readings</h3>
 <div class="selected">
- <div><small>Angle</small><strong id="angleRead">90Â°</strong></div>
+ <div><small>Angle</small><strong id="angleRead">90&deg;</strong></div>
  <div><small>Input</small><strong id="vinRead">10 V</strong></div>
  <div><small>Output</small><strong id="voutRead">0 V</strong></div>
 </div>
@@ -268,7 +268,7 @@ positive bias and negative bias.
   d="M580 310 H620" stroke="#00d9ff" stroke-width="4"/>
  <path class="wire" d="M600 310 V350"/>
  <text id="plusSign" x="642" y="290" class="txt">+</text>
- <text id="minusSign" x="642" y="317" class="txt">âˆ’</text>
+ <text id="minusSign" x="642" y="317" class="txt">&minus;</text>
  <text x="680" y="305" class="smalltxt">VB</text>
 </g>
 
@@ -501,8 +501,8 @@ function update(){
 
  const positiveBias = s.polarity === "positive";
 
- $("plusSign").textContent = positiveBias ? "+" : "âˆ’";
- $("minusSign").textContent = positiveBias ? "âˆ’" : "+";
+ $("plusSign").textContent = positiveBias ? "+" : "&minus;";
+ $("minusSign").textContent = positiveBias ? "&minus;" : "+";
 
  const biasName = s.polarity === "none"
   ? "No Bias"
@@ -578,8 +578,8 @@ function updatePoint(){
  const vin = inputAt(angle,s.A);
  const result = calculate(vin,s);
 
- $("angleLabel").textContent = angle + "Â°";
- $("angleRead").textContent = angle + "Â°";
+ $("angleLabel").textContent = angle + "&deg;";
+ $("angleRead").textContent = angle + "&deg;";
  $("vinRead").textContent = vin.toFixed(2) + " V";
  $("voutRead").textContent = result.out.toFixed(2) + " V";
 
@@ -650,7 +650,7 @@ function drawScope(){
   if(d%45===0){
    ctx.fillStyle = "#9aabc5";
    ctx.textAlign = "center";
-   ctx.fillText(d+"Â°",x,h-25);
+   ctx.fillText(d+"&deg;",x,h-25);
   }
  }
 
@@ -757,7 +757,7 @@ function drawScope(){
  ctx.fillText("OUTPUT",left+90,25);
 
  ctx.fillStyle = "#ffd166";
- ctx.fillText("CURSOR "+angle+"Â°",left+190,25);
+ ctx.fillText("CURSOR "+angle+"&deg;",left+190,25);
 
  ctx.fillStyle = "#9aabc5";
  ctx.textAlign = "center";
@@ -790,7 +790,7 @@ function makeTable(){
   const outputCell = document.createElement("td");
   const stateCell = document.createElement("td");
 
-  angleCell.textContent = deg+"Â°";
+  angleCell.textContent = deg+"&deg;";
   inputCell.textContent = vin.toFixed(2);
   outputCell.textContent = result.out.toFixed(2);
   stateCell.textContent = result.on ? "ON" : "OFF";

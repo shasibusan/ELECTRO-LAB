@@ -232,16 +232,16 @@ function update(){
 
         $("working").innerHTML =
             `<strong>${positive ? "Positive" : "Negative"} biased clipping</strong><br>
-            Clipping level = ${positive ? "+" : "âˆ’"}(Vbias + VD)<br>
-            = ${positive ? "+" : "âˆ’"}(${B.toFixed(2)} + 0.7)<br>
-            = ${positive ? "+" : "âˆ’"}${threshold.toFixed(2)} V<br>
+            Clipping level = ${positive ? "+" : "&minus;"}(Vbias + VD)<br>
+            = ${positive ? "+" : "&minus;"}(${B.toFixed(2)} + 0.7)<br>
+            = ${positive ? "+" : "&minus;"}${threshold.toFixed(2)} V<br>
             The selected waveform peaks are limited at this level.`;
 
         $("calculation").innerHTML =
             `Input: Vin = ${A} sin(Ï‰t)<br>
             Bias voltage = ${B} V<br>
             Approximate diode drop = 0.7 V<br>
-            Clipping reference = ${positive ? "+" : "âˆ’"}${threshold.toFixed(2)} V<br>
+            Clipping reference = ${positive ? "+" : "&minus;"}${threshold.toFixed(2)} V<br>
             Output maximum = ${max.toFixed(2)} V<br>
             Output minimum = ${min.toFixed(2)} V`;
 
@@ -254,14 +254,14 @@ function update(){
         $("working").innerHTML =
             `<strong>${positive ? "Positive" : "Negative"} biased clamping</strong><br>
             Input peak = Â±${A} V<br>
-            Bias reference = ${positive ? "+" : "âˆ’"}${B} V<br>
+            Bias reference = ${positive ? "+" : "&minus;"}${B} V<br>
             The capacitor shifts the waveform's DC level.`;
 
         $("calculation").innerHTML =
             `Input waveform: Vin = ${A} sin(Ï‰t)<br>
             Bias voltage = ${B} V<br>
             Ideal positive clamper: Vout = Vin + Vpeak + Vbias<br>
-            Ideal negative clamper: Vout = Vin âˆ’ Vpeak âˆ’ Vbias<br>
+            Ideal negative clamper: Vout = Vin &minus; Vpeak &minus; Vbias<br>
             Output maximum = ${max.toFixed(2)} V<br>
             Output minimum = ${min.toFixed(2)} V`;
 

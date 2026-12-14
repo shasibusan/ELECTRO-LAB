@@ -84,7 +84,7 @@ th{color:#00d9ff}
 <path d="M430 265 V280 M430 295 V365" class="wire"/>
 <text x="385" y="290" text-anchor="end">VB1</text>
 <text x="465" y="283">+</text>
-<text x="465" y="302">âˆ’</text>
+<text x="465" y="302">&minus;</text>
 <text x="430" y="335" text-anchor="middle" id="bias1Label">2 V</text>
 <text x="430" y="145" text-anchor="middle">D1</text>
 
@@ -99,7 +99,7 @@ th{color:#00d9ff}
 <path d="M545 295 H575" stroke="#f3f6ff" stroke-width="3"/>
 <path d="M560 265 V280 M560 295 V365" class="wire"/>
 <text x="515" y="290" text-anchor="end">VB2</text>
-<text x="595" y="283">âˆ’</text>
+<text x="595" y="283">&minus;</text>
 <text x="595" y="302">+</text>
 <text x="560" y="335" text-anchor="middle" id="bias2Label">2 V</text>
 <text x="560" y="145" text-anchor="middle">D2</text>
@@ -139,7 +139,7 @@ D1 and VB1 form the positive clipping branch. D2 and VB2 form the negative clipp
 </div>
 
 <div class="control">
-<label>Series Resistance: <span class="value" id="resVal">1 kÎ©</span></label>
+<label>Series Resistance: <span class="value" id="resVal">1 k&Omega;</span></label>
 <input id="resistance" type="range" min="1" max="100" step="1" value="1">
 </div>
 
@@ -172,11 +172,11 @@ D1 and VB1 form the positive clipping branch. D2 and VB2 form the negative clipp
 <h2>Diode Conditions</h2>
 <div class="states">
 <div class="state">
-D1 â€“ Positive clipping branch
+D1 &ndash; Positive clipping branch
 <strong id="state1">OFF</strong>
 </div>
 <div class="state">
-D2 â€“ Negative clipping branch
+D2 &ndash; Negative clipping branch
 <strong id="state2">OFF</strong>
 </div>
 </div>
@@ -275,7 +275,7 @@ function updateLabels(s){
         s.B2.toFixed(1)+" V";
 
     document.getElementById("resVal").textContent =
-        (s.R/1000).toFixed(0)+" kÎ©";
+        (s.R/1000).toFixed(0)+" k&Omega;";
 
     document.getElementById("freqVal").textContent =
         s.frequency+" Hz";
@@ -475,7 +475,7 @@ function drawScope(s){
 
     for(let i=0;i<=8;i++){
         ctx.fillText(
-            i*90+"Â°",
+            i*90+"&deg;",
             left+i*gw/8,
             top+gh+22
         );
@@ -531,7 +531,7 @@ function updateTable(s){
         const row=document.createElement("tr");
 
         [
-            angle+"Â°",
+            angle+"&deg;",
             r.input.toFixed(2)+" V",
             r.output.toFixed(2)+" V",
             r.d1?"ON":"OFF",

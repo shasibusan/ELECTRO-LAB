@@ -130,7 +130,7 @@ th{color:#00d9ff}
 </div>
 
 <div class="control">
-<label>Load Resistance: <span class="value" id="resVal">10 kÎ©</span></label>
+<label>Load Resistance: <span class="value" id="resVal">10 k&Omega;</span></label>
 <input id="resistance" type="range" min="1" max="100" step="1" value="10">
 </div>
 
@@ -226,7 +226,7 @@ function updateLabels(s){
     document.getElementById("biasVal").textContent = s.B + " V";
     document.getElementById("ampVal").textContent = s.A + " V";
     document.getElementById("freqVal").textContent = s.frequency + " Hz";
-    document.getElementById("resVal").textContent = s.resistance + " kÎ©";
+    document.getElementById("resVal").textContent = s.resistance + " k&Omega;";
     document.getElementById("inputLabel").textContent = s.A + " V peak";
 
     document.getElementById("biasLabel").textContent =
@@ -234,7 +234,7 @@ function updateLabels(s){
 
     document.getElementById("polarityLabel").textContent =
         s.bias === "positive" ? "+ DC" :
-        s.bias === "negative" ? "âˆ’ DC" : "0 V";
+        s.bias === "negative" ? "&minus; DC" : "0 V";
 
     if(s.type === "positive"){
         document.getElementById("diodeTriangle").setAttribute("d","M550 145 L590 145 L570 180 Z");
@@ -409,7 +409,7 @@ function drawScope(s){
     for(let i=0;i<=8;i++){
         const angle=i*90;
         ctx.fillText(
-            angle+"Â°",
+            angle+"&deg;",
             xPosition(angle),
             top+graphHeight+22
         );
@@ -464,7 +464,7 @@ function updateTable(s){
         const result=calculateOutput(angle,s);
         const row=document.createElement("tr");
 
-        [angle+"Â°",result.input.toFixed(2)+" V",result.output.toFixed(2)+" V"]
+        [angle+"&deg;",result.input.toFixed(2)+" V",result.output.toFixed(2)+" V"]
         .forEach(value=>{
             const cell=document.createElement("td");
             cell.textContent=value;

@@ -197,17 +197,17 @@ svg {width:100%;height:auto;}
 </div>
 
 <div>
-<label>R1 Resistance (Î©)</label>
+<label>R1 Resistance (&Omega;)</label>
 <input type="number" id="r1" min="10" max="5000" value="100">
 </div>
 
 <div>
-<label>R2 Resistance (Î©)</label>
+<label>R2 Resistance (&Omega;)</label>
 <input type="number" id="r2" min="10" max="5000" value="200">
 </div>
 
 <div>
-<label>R3 Resistance (Î©)</label>
+<label>R3 Resistance (&Omega;)</label>
 <input type="number" id="r3" min="10" max="5000" value="300">
 </div>
 
@@ -218,7 +218,7 @@ svg {width:100%;height:auto;}
 <h2>Live Calculations</h2>
 
 <div class="grid">
-<div class="reading">Total Resistance: <b id="rt">600 Î©</b></div>
+<div class="reading">Total Resistance: <b id="rt">600 &Omega;</b></div>
 <div class="reading">Resistor Voltage: <b id="vr">10 V</b></div>
 <div class="reading">LED Voltage: <b id="vled">2 V</b></div>
 <div class="reading">Circuit Current: <b id="i">16.67 mA</b></div>
@@ -236,10 +236,10 @@ svg {width:100%;height:auto;}
 <div class="panel">
 <h2>Formulae Used</h2>
 <p>Total resistance: R<sub>T</sub> = R1 + R2 + R3</p>
-<p>Circuit current: I = (V<sub>S</sub> âˆ’ V<sub>LED</sub>) / R<sub>T</sub></p>
+<p>Circuit current: I = (V<sub>S</sub> &minus; V<sub>LED</sub>) / R<sub>T</sub></p>
 <p>Voltage drop: V = IR</p>
-<p>Resistor power: P = IÂ²R</p>
-<p>LED power: P<sub>LED</sub> = V<sub>LED</sub> Ã— I</p>
+<p>Resistor power: P = I&sup2;R</p>
+<p>LED power: P<sub>LED</sub> = V<sub>LED</sub> &times; I</p>
 <p>Kirchhoff's Voltage Law:
 V<sub>S</sub> = V<sub>R1</sub> + V<sub>R2</sub> + V<sub>R3</sub> + V<sub>LED</sub>
 </p>
@@ -279,7 +279,7 @@ function calculate() {
     const ledOn = I > 0;
     const fmt = n => Number(n.toFixed(3));
 
-    document.getElementById("rt").textContent = Rt + " Î©";
+    document.getElementById("rt").textContent = Rt + " &Omega;";
     document.getElementById("vr").textContent = fmt(I * Rt) + " V";
     document.getElementById("vled").textContent = ledOn ? Vf + " V" : "0 V";
 

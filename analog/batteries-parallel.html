@@ -72,7 +72,7 @@ Voltage of Each Battery (V)
 
 <div class="control">
 <label for="resistorNum">
-Series Resistance (Î©)
+Series Resistance (&Omega;)
 <input id="resistorNum" type="number" min="10" max="2200" step="10" value="220">
 </label>
 <input id="resistor" type="range" min="10" max="2200" step="10" value="220">
@@ -140,7 +140,7 @@ role="img" aria-label="Two batteries connected in parallel with a resistor and L
 
 <g fill="#eaf2ff" font-size="15" font-weight="bold">
 <text x="110" y="150">+</text>
-<text x="110" y="170">âˆ’</text>
+<text x="110" y="170">&minus;</text>
 <text x="170" y="125" text-anchor="middle" class="component-label">
 BATTERY 1
 </text>
@@ -154,7 +154,7 @@ BATTERY 1
 
 <g fill="#eaf2ff" font-size="15" font-weight="bold">
 <text x="410" y="150">+</text>
-<text x="410" y="170">âˆ’</text>
+<text x="410" y="170">&minus;</text>
 <text x="470" y="125" text-anchor="middle" class="component-label">
 BATTERY 2
 </text>
@@ -327,11 +327,11 @@ battery negative terminals.
 <div class="equation">
 <strong>Formulas</strong><br>
 Parallel voltage: V = V1 = V2<br>
-Resistor voltage: VR = V âˆ’ Vf<br>
+Resistor voltage: VR = V &minus; Vf<br>
 Total current: I = VR / R<br>
 Current per battery: Ib = I / 2<br>
-Resistor power: PR = IÂ²R<br>
-LED power: PLED = Vf Ã— I
+Resistor power: PR = I&sup2;R<br>
+LED power: PLED = Vf &times; I
 </div>
 </section>
 
@@ -446,15 +446,15 @@ function update(){
         `<strong>Step 1: Total battery voltage</strong><br>
         V = V1 = V2 = ${fmt(cell,2)} V<br><br>
         <strong>Step 2: Voltage across resistor</strong><br>
-        VR = V âˆ’ Vf = ${fmt(totalV,2)} âˆ’ ${fmt(vf,2)} = ${fmt(resistorV,2)} V<br><br>
+        VR = V &minus; Vf = ${fmt(totalV,2)} &minus; ${fmt(vf,2)} = ${fmt(resistorV,2)} V<br><br>
         <strong>Step 3: Total circuit current</strong><br>
         I = VR / R = ${fmt(resistorV,2)} / ${fmt(R,2)} = ${fmt(current*1000,3)} mA<br><br>
         <strong>Step 4: Current shared by each battery</strong><br>
         Ib = I / 2 = ${fmt(batteryCurrent*1000,3)} mA<br><br>
         <strong>Step 5: Resistor power</strong><br>
-        PR = IÂ²R = ${fmt(resistorPower,5)} W<br><br>
+        PR = I&sup2;R = ${fmt(resistorPower,5)} W<br><br>
         <strong>Step 6: LED power</strong><br>
-        PLED = Vf Ã— I = ${fmt(ledPower,5)} W`;
+        PLED = Vf &times; I = ${fmt(ledPower,5)} W`;
 
     $("observation").textContent=ledOn
         ? `Two identical ${fmt(cell,2)} V batteries connected in parallel provide ${fmt(totalV,2)} V. The LED is ON, total current is ${fmt(current*1000,3)} mA, and each battery supplies approximately ${fmt(batteryCurrent*1000,3)} mA.`

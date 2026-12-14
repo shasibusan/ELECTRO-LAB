@@ -88,13 +88,13 @@ footer{text-align:center;padding:22px;color:#8792B0;border-top:1px solid #29365C
 <line class="battery" x1="82" y1="140" x2="138" y2="140"/>
 <line class="battery" x1="96" y1="205" x2="124" y2="205"/>
 <text class="component-text" x="110" y="126">+</text>
-<text class="component-text" x="110" y="226">âˆ’</text>
+<text class="component-text" x="110" y="226">&minus;</text>
 <text class="small-text" x="110" y="285">DC Supply</text>
 <text class="component-text" id="svgVoltage" x="110" y="307">12 V</text>
 
 <rect class="resistor" x="205" y="65" width="100" height="40"/>
 <text class="component-text" x="255" y="90">R</text>
-<text class="small-text" id="svgR" x="255" y="125">330 Î©</text>
+<text class="small-text" id="svgR" x="255" y="125">330 &Omega;</text>
 
 <g id="ledGroup">
 <circle class="led on" cx="380" cy="85" r="20"/>
@@ -125,7 +125,7 @@ footer{text-align:center;padding:22px;color:#8792B0;border-top:1px solid #29365C
 </div>
 
 <div class="control">
-<label for="resistance">Series Resistor (Î©) <input type="number" id="resistance" min="10" max="2200" step="10" value="330"></label>
+<label for="resistance">Series Resistor (&Omega;) <input type="number" id="resistance" min="10" max="2200" step="10" value="330"></label>
 <input type="range" id="resistanceRange" min="10" max="2200" step="10" value="330">
 </div>
 
@@ -151,11 +151,11 @@ footer{text-align:center;padding:22px;color:#8792B0;border-top:1px solid #29365C
 <section class="panel">
 <h2><span style="color:#00D9FF">03.</span> Live Results</h2>
 <div class="metrics">
-<div class="metric"><span>Total LED Voltage</span><strong id="ledVoltage">4 V</strong><small>VLED = n Ã— Vf</small></div>
-<div class="metric"><span>Resistor Voltage</span><strong id="resVoltage">8 V</strong><small>VR = Vs âˆ’ VLED</small></div>
+<div class="metric"><span>Total LED Voltage</span><strong id="ledVoltage">4 V</strong><small>VLED = n &times; Vf</small></div>
+<div class="metric"><span>Resistor Voltage</span><strong id="resVoltage">8 V</strong><small>VR = Vs &minus; VLED</small></div>
 <div class="metric"><span>Series Current</span><strong id="current">24.24 mA</strong><small>I = VR / R</small></div>
-<div class="metric"><span>Resistor Power</span><strong id="power">0.194 W</strong><small>PR = IÂ²R</small></div>
-<div class="metric"><span>LED Power (total)</span><strong id="ledPower">0.097 W</strong><small>PLED = VLED Ã— I</small></div>
+<div class="metric"><span>Resistor Power</span><strong id="power">0.194 W</strong><small>PR = I&sup2;R</small></div>
+<div class="metric"><span>LED Power (total)</span><strong id="ledPower">0.097 W</strong><small>PLED = VLED &times; I</small></div>
 <div class="metric"><span>LED Condition</span><strong id="ledCondition">ON</strong><small id="conditionNote">Forward biased</small></div>
 </div>
 <p id="status" class="status on">âœ“ LEDs are conducting in the idealized model.</p>
@@ -181,10 +181,10 @@ Supply voltage = Resistor drop + LED drops<br>
 
 <section class="panel">
 <h2><span style="color:#00D9FF">05.</span> Theory & Formulae</h2>
-<div class="formula"><strong>Total LED Voltage</strong><br>VLED = n Ã— Vf</div>
-<div class="formula"><strong>Resistor Voltage</strong><br>VR = Vs âˆ’ VLED</div>
-<div class="formula"><strong>Series Current</strong><br>I = (Vs âˆ’ nVf) / R</div>
-<div class="formula"><strong>Resistor Power</strong><br>PR = IÂ²R</div>
+<div class="formula"><strong>Total LED Voltage</strong><br>VLED = n &times; Vf</div>
+<div class="formula"><strong>Resistor Voltage</strong><br>VR = Vs &minus; VLED</div>
+<div class="formula"><strong>Series Current</strong><br>I = (Vs &minus; nVf) / R</div>
+<div class="formula"><strong>Resistor Power</strong><br>PR = I&sup2;R</div>
 <p class="explanation">If the supply voltage is lower than the total forward voltage of the LEDs, the idealized model shows no forward current. Increasing the series resistance reduces the current. The same current flows through each LED in the series chain.</p>
 </section>
 </div>
@@ -226,7 +226,7 @@ function update(){
     $("conditionNote").textContent=conducting?"Forward conducting":"Insufficient supply voltage";
 
     $("svgVoltage").textContent=fmt(Vs,2)+" V";
-    $("svgR").textContent=fmt(R,2)+" Î©";
+    $("svgR").textContent=fmt(R,2)+" &Omega;";
     $("svgLedCount").textContent=count+" LED"+(count>1?"s":"");
 
     $("tableVR").textContent=fmt(Vr,3)+" V";

@@ -58,7 +58,7 @@ th{color:#00d9ff}
 
 <header>
 <a class="back" href="index.html"><- Back to Analog Laboratory</a>
-<h1>Zener Diode â€“ Voltage Regulator</h1>
+<h1>Zener Diode &ndash; Voltage Regulator</h1>
 <p class="subtitle">Explore forward bias, reverse bias, Zener breakdown, line regulation, load regulation and output verification using an LED indicator.</p>
 </header>
 
@@ -69,8 +69,8 @@ th{color:#00d9ff}
 <div class="control">
 <label for="bias">Bias Condition</label>
 <select id="bias">
-<option value="reverse">Reverse Bias â€“ Voltage Regulator</option>
-<option value="forward">Forward Bias â€“ Normal Diode</option>
+<option value="reverse">Reverse Bias &ndash; Voltage Regulator</option>
+<option value="forward">Forward Bias &ndash; Normal Diode</option>
 </select>
 </div>
 
@@ -85,12 +85,12 @@ th{color:#00d9ff}
 </div>
 
 <div class="control">
-<label for="rs">Series Resistance Rs <strong id="rsVal">330 Î©</strong></label>
+<label for="rs">Series Resistance Rs <strong id="rsVal">330 &Omega;</strong></label>
 <input id="rs" type="range" min="100" max="1000" step="10" value="330">
 </div>
 
 <div class="control">
-<label for="rl">Load Resistance RL <strong id="rlVal">1 kÎ©</strong></label>
+<label for="rl">Load Resistance RL <strong id="rlVal">1 k&Omega;</strong></label>
 <input id="rl" type="range" min="220" max="5000" step="10" value="1000">
 </div>
 
@@ -100,7 +100,7 @@ th{color:#00d9ff}
 </div>
 
 <div class="control">
-<label for="rled">Indicator LED Resistor <strong id="rledVal">330 Î©</strong></label>
+<label for="rled">Indicator LED Resistor <strong id="rledVal">330 &Omega;</strong></label>
 <input id="rled" type="range" min="220" max="1000" step="10" value="330">
 </div>
 
@@ -123,7 +123,7 @@ th{color:#00d9ff}
 <!-- Supply -->
 <circle cx="90" cy="210" r="30" class="component"/>
 <text x="90" y="205" text-anchor="middle" class="diagram-label">+</text>
-<text x="90" y="225" text-anchor="middle" class="diagram-label">âˆ’</text>
+<text x="90" y="225" text-anchor="middle" class="diagram-label">&minus;</text>
 <text x="55" y="160" class="diagram-label">Vin</text>
 
 <!-- Input wire and series resistor -->
@@ -218,22 +218,22 @@ th{color:#00d9ff}
 <h2>5. Regulation Experiments</h2>
 <div class="info-grid">
 <div class="info">
-<strong>Case 1 â€“ Input Voltage Increases</strong>
+<strong>Case 1 &ndash; Input Voltage Increases</strong>
 <p>Keep RL constant and increase Vin. The series current increases. The extra current flows through the Zener diode, helping maintain the output voltage near VZ.</p>
 <p><strong>Line Regulation:</strong> Output voltage remains approximately constant despite changes in input voltage, while the Zener is regulating.</p>
 </div>
 <div class="info">
-<strong>Case 2 â€“ Input Voltage Decreases</strong>
+<strong>Case 2 &ndash; Input Voltage Decreases</strong>
 <p>Keep RL constant and decrease Vin. The series current decreases. The Zener current decreases to compensate, maintaining the load voltage while sufficient current remains available.</p>
 <p>If the available current becomes too low, regulation is lost.</p>
 </div>
 <div class="info">
-<strong>Case 3 â€“ Load Current Increases</strong>
+<strong>Case 3 &ndash; Load Current Increases</strong>
 <p>Decrease RL to increase load current. The Zener current decreases as more of the supplied current is used by the load and LED.</p>
 <p>If Zener current reaches zero, the Zener leaves breakdown and the output voltage falls.</p>
 </div>
 <div class="info">
-<strong>Case 4 â€“ Load Current Decreases</strong>
+<strong>Case 4 &ndash; Load Current Decreases</strong>
 <p>Increase RL to decrease load current. The extra current flows through the Zener diode, helping maintain the output voltage.</p>
 <p>The Zener absorbs the additional current within its operating limits.</p>
 </div>
@@ -247,15 +247,15 @@ th{color:#00d9ff}
 <strong>Kirchhoff's Current Law:</strong><br>
 I = IZ + IL + ILED<br><br>
 <strong>Series current:</strong><br>
-I = (Vin âˆ’ Vout) / Rs<br><br>
+I = (Vin &minus; Vout) / Rs<br><br>
 <strong>Load current:</strong><br>
 IL = Vout / RL<br><br>
 <strong>LED current:</strong><br>
-ILED = (Vout âˆ’ Vf) / RLED, when Vout is greater than Vf<br><br>
+ILED = (Vout &minus; Vf) / RLED, when Vout is greater than Vf<br><br>
 <strong>Zener current:</strong><br>
-IZ = I âˆ’ IL âˆ’ ILED<br><br>
+IZ = I &minus; IL &minus; ILED<br><br>
 <strong>During regulation:</strong><br>
-Vout â‰ˆ VZ
+Vout &asymp; VZ
 </div>
 </section>
 
@@ -288,10 +288,10 @@ function fmt(n,d=2){
 function updateLabels(){
  $("vinVal").textContent=$("vin").value+" V";
  $("vzVal").textContent=fmt(+$("vz").value,1)+" V";
- $("rsVal").textContent=$("rs").value+" Î©";
- $("rlVal").textContent=(+$("rl").value>=1000?fmt(+$("rl").value/1000,2)+" kÎ©":$("rl").value+" Î©");
+ $("rsVal").textContent=$("rs").value+" &Omega;";
+ $("rlVal").textContent=(+$("rl").value>=1000?fmt(+$("rl").value/1000,2)+" k&Omega;":$("rl").value+" &Omega;");
  $("vfVal").textContent=fmt(+$("vf").value,2)+" V";
- $("rledVal").textContent=$("rled").value+" Î©";
+ $("rledVal").textContent=$("rled").value+" &Omega;";
 }
 
 function solveOutput(vin,rs,rl,rled,vf,vz,mode){
@@ -395,13 +395,13 @@ function update(){
    <strong>Reverse-bias voltage regulator</strong><br>
    Input voltage Vin = ${fmt(vin)} V<br>
    Zener voltage VZ = ${fmt(vz)} V<br>
-   Series resistance Rs = ${rs} Î©<br>
-   Load resistance RL = ${rl} Î©<br>
-   LED resistance RLED = ${rled} Î©<br><br>
+   Series resistance Rs = ${rs} &Omega;<br>
+   Load resistance RL = ${rl} &Omega;<br>
+   LED resistance RLED = ${rled} &Omega;<br><br>
 
    <strong>1. Series current</strong><br>
-   I = (Vin âˆ’ Vout) / Rs<br>
-   I = (${fmt(vin)} âˆ’ ${fmt(vout)}) / ${rs}<br>
+   I = (Vin &minus; Vout) / Rs<br>
+   I = (${fmt(vin)} &minus; ${fmt(vout)}) / ${rs}<br>
    I = ${fmt(I*1000)} mA<br><br>
 
    <strong>2. Load current</strong><br>
@@ -410,21 +410,21 @@ function update(){
    IL = ${fmt(IL*1000)} mA<br><br>
 
    <strong>3. LED current</strong><br>
-   ILED = max(0, (Vout âˆ’ Vf) / RLED)<br>
+   ILED = max(0, (Vout &minus; Vf) / RLED)<br>
    ILED = ${fmt(Iled*1000)} mA<br><br>
 
    <strong>4. Zener current</strong><br>
-   IZ = I âˆ’ IL âˆ’ ILED<br>
-   IZ = ${fmt(I*1000)} âˆ’ ${fmt(IL*1000)} âˆ’ ${fmt(Iled*1000)}<br>
+   IZ = I &minus; IL &minus; ILED<br>
+   IZ = ${fmt(I*1000)} &minus; ${fmt(IL*1000)} &minus; ${fmt(Iled*1000)}<br>
    IZ = ${fmt(Iz*1000)} mA<br><br>
 
    <strong>5. Resistor voltage drop</strong><br>
-   VRs = I Ã— Rs = ${fmt(drop)} V<br><br>
+   VRs = I &times; Rs = ${fmt(drop)} V<br><br>
 
    <strong>6. Power calculations</strong><br>
-   Load power = Vout Ã— IL = ${fmt(loadPower*1000)} mW<br>
-   LED branch power = Vout Ã— ILED = ${fmt(ledPower*1000)} mW<br>
-   Series resistor power = IÂ² Ã— Rs = ${fmt(rsPower*1000)} mW<br><br>
+   Load power = Vout &times; IL = ${fmt(loadPower*1000)} mW<br>
+   LED branch power = Vout &times; ILED = ${fmt(ledPower*1000)} mW<br>
+   Series resistor power = I&sup2; &times; Rs = ${fmt(rsPower*1000)} mW<br><br>
 
    <strong>KCL verification</strong><br>
    I = IZ + IL + ILED<br>
@@ -438,9 +438,9 @@ function update(){
    calculation=`
    <strong>Forward-bias calculations</strong><br>
    Forward voltage Vf = ${fmt(vf)} V<br>
-   Series current I = max(0, (Vin âˆ’ Vf) / Rs)<br>
+   Series current I = max(0, (Vin &minus; Vf) / Rs)<br>
    I = ${fmt(I*1000)} mA<br>
-   Output node voltage â‰ˆ ${fmt(vout)} V<br>
+   Output node voltage &asymp; ${fmt(vout)} V<br>
    Load current IL = ${fmt(IL*1000)} mA<br>
    LED current ILED = ${fmt(Iled*1000)} mA<br>
    Zener diode branch current = ${fmt(Iz*1000)} mA<br>

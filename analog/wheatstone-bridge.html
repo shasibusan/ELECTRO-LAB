@@ -156,7 +156,7 @@ from the positive terminal to the negative terminal.
 <circle cx="340" cy="525" r="7" fill="#b6ff4a"/>
 
 <text id="topTerminalLabel" x="360" y="30" fill="#fff" font-size="16">+5 V</text>
-<text id="bottomTerminalLabel" x="360" y="530" fill="#fff" font-size="16">âˆ’ Negative</text>
+<text id="bottomTerminalLabel" x="360" y="530" fill="#fff" font-size="16">&minus; Negative</text>
 
 <text x="90" y="255" fill="#9eaccb" font-size="13">Left junction</text>
 <text x="485" y="255" fill="#9eaccb" font-size="13">Right junction</text>
@@ -310,7 +310,7 @@ function buildControls(){
   $("resistorControls").innerHTML = names.map(name => `
     <div class="resistor-control">
       <strong>${name}</strong>
-      <label class="note">Resistance (Î©)</label>
+      <label class="note">Resistance (&Omega;)</label>
       <input id="value${name}" type="number" min="1" max="10000" value="100">
       <button class="danger" id="toggle${name}">Remove ${name}</button>
     </div>
@@ -393,10 +393,10 @@ function update(){
   $("polarity").value = polarity;
 
   $("topTerminalLabel").textContent =
-    polarity === "normal" ? "+5 V" : "âˆ’ Negative";
+    polarity === "normal" ? "+5 V" : "&minus; Negative";
 
   $("bottomTerminalLabel").textContent =
-    polarity === "normal" ? "âˆ’ Negative" : "+5 V";
+    polarity === "normal" ? "&minus; Negative" : "+5 V";
 
   $("LED1").classList.toggle("on",led1On);
   $("LED2").classList.toggle("on",led2On);
@@ -451,10 +451,10 @@ function update(){
       "Left junction voltage = "+leftV.toFixed(3)+" V<br>"+
       "Right junction voltage = "+rightV.toFixed(3)+" V<br>"+
       "Junction difference = "+Math.abs(difference).toFixed(3)+" V<br>"+
-      "R1 = "+(present.R1 ? resistance.R1+" Î©" : "Disconnected")+"<br>"+
-      "R2 = "+(present.R2 ? resistance.R2+" Î©" : "Disconnected")+"<br>"+
-      "R3 = "+(present.R3 ? resistance.R3+" Î©" : "Disconnected")+"<br>"+
-      "R4 = "+(present.R4 ? resistance.R4+" Î©" : "Disconnected")+"<br>"+
+      "R1 = "+(present.R1 ? resistance.R1+" &Omega;" : "Disconnected")+"<br>"+
+      "R2 = "+(present.R2 ? resistance.R2+" &Omega;" : "Disconnected")+"<br>"+
+      "R3 = "+(present.R3 ? resistance.R3+" &Omega;" : "Disconnected")+"<br>"+
+      "R4 = "+(present.R4 ? resistance.R4+" &Omega;" : "Disconnected")+"<br>"+
       "LED 1 = "+(led1On ? "GLOWING" : "OFF")+"<br>"+
       "LED 2 = "+(led2On ? "GLOWING" : "OFF")+"<br>"+
       "Estimated indicator current = "+current.toFixed(2)+" mA<br>"+
