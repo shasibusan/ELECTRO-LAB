@@ -8,109 +8,214 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#070b19;color:#edf4ff;
- font-family:Arial,sans-serif
+ margin:0;
+ background:#070b19;
+ color:#edf4ff;
+ font-family:Arial,sans-serif;
 }
+
 header{
- padding:18px 5%;background:#101831;
+ padding:18px 5%;
+ background:#101831;
  border-bottom:1px solid #263c61;
- display:flex;justify-content:space-between;
- align-items:center;flex-wrap:wrap;gap:12px
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:12px;
 }
+
 header h2{margin:0;color:#00e5ff}
 a{color:#00e5ff;text-decoration:none}
+a:hover{text-decoration:underline}
+
 main{max-width:1450px;margin:auto;padding:25px 18px}
 h1{color:#00e5ff;margin:0 0 8px}
 .subtitle{color:#9eaccb;margin:0 0 22px}
+
 .layout{
- display:grid;grid-template-columns:310px minmax(0,1fr);
- gap:20px;align-items:start
+ display:grid;
+ grid-template-columns:310px minmax(0,1fr);
+ gap:20px;
+ align-items:start;
 }
+
 .panel{
  background:linear-gradient(145deg,#121d38,#0d152b);
- border:1px solid #263b60;border-radius:15px;
- padding:19px;margin-bottom:19px
+ border:1px solid #263b60;
+ border-radius:15px;
+ padding:19px;
+ margin-bottom:19px;
 }
+
 h3{margin:0 0 17px;color:#b6ff4a}
+
 label{
- display:block;color:#c5d3ec;
- font-size:13px;margin:17px 0 8px
+ display:block;
+ color:#c5d3ec;
+ font-size:13px;
+ margin:17px 0 8px;
 }
+
 select,input{
- width:100%;background:#080f22;color:white;
- border:1px solid #354d73;border-radius:8px;
- padding:11px
+ width:100%;
+ background:#080f22;
+ color:white;
+ border:1px solid #354d73;
+ border-radius:8px;
+ padding:11px;
 }
-input[type=range]{padding:0;accent-color:#00e5ff}
-.value{float:right;color:#00e5ff;font-weight:bold}
+
+input[type=range]{
+ padding:0;
+ accent-color:#00e5ff;
+}
+
+.value{
+ float:right;
+ color:#00e5ff;
+ font-weight:bold;
+}
+
 button{
- border:0;border-radius:8px;padding:11px 15px;
- background:#00d9ff;color:#061020;
- font-weight:bold;cursor:pointer;margin-top:12px
+ border:0;
+ border-radius:8px;
+ padding:11px 15px;
+ background:#00d9ff;
+ color:#061020;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:12px;
 }
+
+button:hover{background:#75edff}
+
 .diagram-wrap,.scope{
- background:#050a16;border:1px solid #29446c;
- border-radius:12px;padding:12px;overflow:hidden
+ background:#050a16;
+ border:1px solid #29446c;
+ border-radius:12px;
+ padding:12px;
+ overflow:hidden;
 }
+
 .diagram{width:100%;height:auto;display:block}
+
 .wire{
- stroke:#d9e8ff;stroke-width:3;fill:none;
- stroke-linecap:round;stroke-linejoin:round
+ stroke:#d9e8ff;
+ stroke-width:3;
+ fill:none;
+ stroke-linecap:round;
+ stroke-linejoin:round;
 }
+
 .txt{fill:#eaf4ff;font-size:16px}
 .smalltxt{fill:#91a5c7;font-size:13px}
+
 .metrics{
- display:grid;grid-template-columns:repeat(3,1fr);gap:10px
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
 }
+
 .metric,.selected div{
- background:#080f22;border:1px solid #253a5e;
- border-radius:10px;padding:13px;min-width:0
+ background:#080f22;
+ border:1px solid #253a5e;
+ border-radius:10px;
+ padding:13px;
+ min-width:0;
 }
+
 .metric span,.selected small{
- font-size:11px;color:#8fa4c7;display:block
+ font-size:11px;
+ color:#8fa4c7;
+ display:block;
 }
+
 .metric strong,.selected strong{
- display:block;color:#00e5ff;
- font-size:19px;margin-top:8px;overflow-wrap:anywhere
+ display:block;
+ color:#00e5ff;
+ font-size:19px;
+ margin-top:8px;
+ overflow-wrap:anywhere;
 }
+
 .selected{
- display:grid;grid-template-columns:repeat(3,1fr);gap:10px
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
 }
+
 .state{
- margin-top:12px;background:#080f22;
- border:1px solid #263b60;border-radius:9px;
- padding:13px;color:#b6ff4a;line-height:1.6
+ margin-top:12px;
+ background:#080f22;
+ border:1px solid #263b60;
+ border-radius:9px;
+ padding:13px;
+ color:#b6ff4a;
+ line-height:1.6;
 }
+
 .legend{
- display:flex;gap:18px;flex-wrap:wrap;
- margin:12px 4px;color:#b7c7e2;font-size:12px
+ display:flex;
+ gap:18px;
+ flex-wrap:wrap;
+ margin:12px 4px;
+ color:#b7c7e2;
+ font-size:12px;
 }
+
 .dot{
- width:10px;height:10px;border-radius:50%;
- display:inline-block;margin-right:4px
+ width:10px;
+ height:10px;
+ border-radius:50%;
+ display:inline-block;
+ margin-right:4px;
 }
-.note{font-size:12px;color:#91a5c7;line-height:1.7}
+
+.note{
+ font-size:12px;
+ color:#91a5c7;
+ line-height:1.7;
+}
+
 .tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:470px}
-th,td{
- text-align:center;padding:11px;
- border-bottom:1px solid #253a5e
+
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:470px;
 }
+
+th,td{
+ text-align:center;
+ padding:11px;
+ border-bottom:1px solid #253a5e;
+}
+
 th{color:#00e5ff;font-size:13px}
 td{font-size:13px}
 tbody tr{cursor:pointer}
 tbody tr:hover{background:#1b2b4a}
+
 .on{color:#b6ff4a;font-weight:bold}
 .off{color:#ff8299;font-weight:bold}
+
 .badge{
- display:inline-block;padding:6px 10px;
- background:#102d3a;color:#00e5ff;
- border-radius:20px;font-size:11px;margin-bottom:12px
+ display:inline-block;
+ padding:6px 10px;
+ background:#102d3a;
+ color:#00e5ff;
+ border-radius:20px;
+ font-size:11px;
+ margin-bottom:12px;
 }
+
 @media(max-width:850px){
  .layout{grid-template-columns:1fr}
 }
+
 @media(max-width:520px){
  .metrics,.selected{grid-template-columns:1fr 1fr}
  .panel{padding:14px}
@@ -119,12 +224,14 @@ tbody tr:hover{background:#1b2b4a}
 </head>
 
 <body>
+
 <header>
- <h2>âš¡ SPICEGRID</h2>
- <a href="index.html"><- Back to Analog Lab</a>
+ <h2>⚡ SPICEGRID</h2>
+ <a href="index.html">← Back to Analog Lab</a>
 </header>
 
 <main>
+
 <h1>Series Clipper Circuits</h1>
 <p class="subtitle">
 Explore positive and negative series clippers with no bias,
@@ -172,7 +279,7 @@ positive bias and negative bias.
  min="10" max="100" step="5" value="50">
 
 <label for="angle">
- Waveform Position <span class="value" id="angleLabel">90&deg;</span>
+ Waveform Position <span class="value" id="angleLabel">90°</span>
 </label>
 <input id="angle" type="range"
  min="0" max="360" step="1" value="90">
@@ -182,16 +289,19 @@ positive bias and negative bias.
 
 <div class="panel">
 <h3>Instantaneous Readings</h3>
+
 <div class="selected">
- <div><small>Angle</small><strong id="angleRead">90&deg;</strong></div>
+ <div><small>Angle</small><strong id="angleRead">90°</strong></div>
  <div><small>Input</small><strong id="vinRead">10 V</strong></div>
  <div><small>Output</small><strong id="voutRead">0 V</strong></div>
 </div>
+
 <div class="state" id="diodeState">Diode condition: OFF</div>
 </div>
 
 <div class="panel">
 <h3>Calculated Parameters</h3>
+
 <div class="metrics">
  <div class="metric">
   <span>Input Peak</span><strong id="inputPeak">10 V</strong>
@@ -200,18 +310,20 @@ positive bias and negative bias.
   <span>Output Clip Level</span><strong id="threshold">0 V</strong>
  </div>
  <div class="metric">
-  <span>Output Peak</span><strong id="outputPeak">â€”</strong>
+  <span>Output Peak</span><strong id="outputPeak">0 V</strong>
  </div>
  <div class="metric">
-  <span>Input RMS</span><strong id="inputRms">â€”</strong>
+  <span>Input RMS</span><strong id="inputRms">0 V</strong>
  </div>
  <div class="metric">
-  <span>Output RMS</span><strong id="outputRms">â€”</strong>
+  <span>Output RMS</span><strong id="outputRms">0 V</strong>
  </div>
  <div class="metric">
   <span>Diode Forward Drop</span><strong>0.7 V</strong>
  </div>
 </div>
+
+<div class="state" id="averageRead">Output average: 0 V</div>
 </div>
 
 </section>
@@ -228,15 +340,17 @@ positive bias and negative bias.
 <!-- AC source -->
 <circle cx="100" cy="205" r="43"
  stroke="#00d9ff" stroke-width="3" fill="#0b1730"/>
+
 <path d="M75 205 Q87 180 100 205 T125 205"
  stroke="#00e5ff" stroke-width="2.5" fill="none"/>
+
 <text x="100" y="125" text-anchor="middle" class="txt">AC INPUT</text>
 <text x="100" y="270" text-anchor="middle" class="smalltxt">Vin</text>
 
 <!-- Top input wire -->
 <path class="wire" d="M100 162 V90 H290"/>
 
-<!-- Diode symbol -->
+<!-- Diode -->
 <g id="diodeSymbol">
  <path id="diodeTriangle"
   d="M290 65 L290 115 L335 90 Z"
@@ -249,7 +363,7 @@ positive bias and negative bias.
 <path class="wire" d="M340 90 H600"/>
 <text x="315" y="45" text-anchor="middle" class="txt">D1</text>
 <text x="315" y="145" text-anchor="middle"
- class="smalltxt" id="diodeDirection">Cathode <- Anode</text>
+ class="smalltxt" id="diodeDirection">Diode orientation</text>
 
 <!-- Load resistor -->
 <path class="wire" d="M600 90 V135"/>
@@ -261,20 +375,19 @@ positive bias and negative bias.
 
 <!-- Bias battery -->
 <g id="batteryGroup" style="display:none">
- <path id="batteryTopWire" class="wire" d="M600 270 V285"/>
+ <path class="wire" d="M600 270 V285"/>
  <path id="batteryLong"
   d="M570 285 H630" stroke="#00d9ff" stroke-width="4"/>
  <path id="batteryShort"
   d="M580 310 H620" stroke="#00d9ff" stroke-width="4"/>
  <path class="wire" d="M600 310 V350"/>
  <text id="plusSign" x="642" y="290" class="txt">+</text>
- <text id="minusSign" x="642" y="317" class="txt">&minus;</text>
+ <text id="minusSign" x="642" y="317" class="txt">−</text>
  <text x="680" y="305" class="smalltxt">VB</text>
 </g>
 
 <!-- Direct return for no bias -->
-<path id="noBiasWire" class="wire"
- d="M600 270 V350"/>
+<path id="noBiasWire" class="wire" d="M600 270 V350"/>
 
 <!-- Bottom return -->
 <path class="wire" d="M600 350 H100 V248"/>
@@ -282,8 +395,10 @@ positive bias and negative bias.
 <!-- Output terminals -->
 <circle cx="600" cy="90" r="6" fill="#b6ff4a"/>
 <circle cx="600" cy="350" r="6" fill="#b6ff4a"/>
+
 <path d="M735 90 V350 M725 90 H745 M725 350 H745"
  stroke="#00e5ff" stroke-width="2" fill="none"/>
+
 <text x="755" y="225" class="txt">Vo</text>
 
 <text x="420" y="390" text-anchor="middle"
@@ -300,13 +415,14 @@ Positive series clipper selected.
 
 <p class="note">
 The output is measured between the upper output node and
-the lower return node. The bias source is in series with
-the load resistor, as shown in the reference circuit.
+the lower return node. The bias source represents the selected
+reference level in this educational piecewise model.
 </p>
 </div>
 
 <div class="panel">
 <h3>Digital Oscilloscope</h3>
+
 <div class="scope">
 <canvas id="scope" width="1000" height="470"
  style="width:100%;height:auto;display:block"></canvas>
@@ -321,7 +437,7 @@ the load resistor, as shown in the reference circuit.
 
 <p class="note">
 The output waveform is calculated from the diode state
-and the selected bias voltage. Move the waveform position
+and selected bias voltage. Move the waveform position
 slider to inspect individual points.
 </p>
 </div>
@@ -329,6 +445,7 @@ slider to inspect individual points.
 <div class="panel">
 <h3>Waveform Point Table</h3>
 <p class="note">Select a row to inspect that angle.</p>
+
 <div class="tablewrap">
 <table>
 <thead>
@@ -383,18 +500,15 @@ function settings(){
 
  if(polarity === "positive"){
   clipLevel = B;
- }
- else if(polarity === "negative"){
+ }else if(polarity === "negative"){
   clipLevel = -B;
  }
 
- // Input voltage at the diode switching boundary
  let switchingThreshold;
 
  if(type === "positive"){
   switchingThreshold = clipLevel - DIODE_DROP;
- }
- else{
+ }else{
   switchingThreshold = clipLevel + DIODE_DROP;
  }
 
@@ -414,13 +528,14 @@ function inputAt(deg,A){
 
 /*
  Positive series clipper:
- Diode is reversed compared with the negative clipper.
- When conducting, output = input + diode drop.
- When OFF, output = selected bias level.
+ Passes the lower portion of the input waveform.
+ Clips the upper portion at the selected clip level.
 
  Negative series clipper:
- When conducting, output = input - diode drop.
- When OFF, output = selected bias level.
+ Passes the upper portion of the input waveform.
+ Clips the lower portion at the selected clip level.
+
+ The diode forward drop is approximated as 0.7 V.
 */
 
 function calculate(v,s){
@@ -428,16 +543,15 @@ function calculate(v,s){
  let out;
 
  if(s.type === "positive"){
-  conducting = (v + DIODE_DROP) < s.clipLevel;
+  conducting = v < s.switchingThreshold;
 
   if(conducting){
    out = v + DIODE_DROP;
   }else{
    out = s.clipLevel;
   }
- }
- else{
-  conducting = (v - DIODE_DROP) > s.clipLevel;
+ }else{
+  conducting = v > s.switchingThreshold;
 
   if(conducting){
    out = v - DIODE_DROP;
@@ -483,26 +597,24 @@ function update(){
   ? "Series Positive Clipper Circuit"
   : "Series Negative Clipper Circuit";
 
- // Positive series clipper: cathode faces input.
- // Negative series clipper: anode faces input.
  if(positive){
   $("diodeTriangle").setAttribute(
    "d","M340 65 L340 115 L295 90 Z"
   );
   $("diodeBar").setAttribute("d","M290 62 V118");
-  $("diodeDirection").textContent = "Cathode <- Anode";
+  $("diodeDirection").textContent = "Cathode faces input";
  }else{
   $("diodeTriangle").setAttribute(
    "d","M290 65 L290 115 L335 90 Z"
   );
   $("diodeBar").setAttribute("d","M340 62 V118");
-  $("diodeDirection").textContent = "Anode -> Cathode";
+  $("diodeDirection").textContent = "Anode faces input";
  }
 
  const positiveBias = s.polarity === "positive";
 
- $("plusSign").textContent = positiveBias ? "+" : "&minus;";
- $("minusSign").textContent = positiveBias ? "&minus;" : "+";
+ $("plusSign").textContent = positiveBias ? "+" : "−";
+ $("minusSign").textContent = positiveBias ? "−" : "+";
 
  const biasName = s.polarity === "none"
   ? "No Bias"
@@ -519,8 +631,8 @@ function update(){
  let sumIn = 0;
  let sumOut = 0;
  let sumOutSigned = 0;
- let maxOut = 0;
- let minOut = 0;
+ let maxOut = -Infinity;
+ let minOut = Infinity;
 
  const samples = 10000;
 
@@ -536,33 +648,33 @@ function update(){
   minOut = Math.min(minOut,result.out);
  }
 
- $("inputRms").textContent =
-  Math.sqrt(sumIn/samples).toFixed(2) + " V";
-
- $("outputRms").textContent =
-  Math.sqrt(sumOut/samples).toFixed(2) + " V";
-
- $("outputPeak").textContent =
-  Math.max(Math.abs(maxOut),Math.abs(minOut)).toFixed(2) + " V";
-
+ const inputRms = Math.sqrt(sumIn/samples);
+ const outputRms = Math.sqrt(sumOut/samples);
+ const outputPeak = Math.max(Math.abs(maxOut),Math.abs(minOut));
  const average = sumOutSigned/samples;
+
+ $("inputRms").textContent = inputRms.toFixed(2) + " V";
+ $("outputRms").textContent = outputRms.toFixed(2) + " V";
+ $("outputPeak").textContent = outputPeak.toFixed(2) + " V";
+ $("averageRead").textContent =
+  "Output average: " + average.toFixed(2) + " V";
 
  if(s.type === "positive"){
   $("working").textContent =
-   "Positive series clipper: the diode is reverse-oriented " +
-   "for the positive input portion. When the diode is OFF, " +
-   "the output remains at the selected bias level. When it " +
-   "conducts, the output follows the input with the 0.7 V " +
-   "diode-drop approximation. The selected output clip level is " +
+   "Positive series clipper: the diode conducts when the " +
+   "input voltage is below the switching threshold. During " +
+   "conduction, the output follows the input with a 0.7 V " +
+   "diode-drop approximation. When the diode is OFF, the " +
+   "output remains at the selected clip level of " +
    s.clipLevel.toFixed(2) + " V. Output average: " +
    average.toFixed(2) + " V.";
  }else{
   $("working").textContent =
-   "Negative series clipper: the diode is oriented to conduct " +
-   "during the positive input portion. When the diode is OFF, " +
-   "the output remains at the selected bias level. When it " +
-   "conducts, the output follows the input with the 0.7 V " +
-   "diode-drop approximation. The selected output clip level is " +
+   "Negative series clipper: the diode conducts when the " +
+   "input voltage is above the switching threshold. During " +
+   "conduction, the output follows the input with a 0.7 V " +
+   "diode-drop approximation. When the diode is OFF, the " +
+   "output remains at the selected clip level of " +
    s.clipLevel.toFixed(2) + " V. Output average: " +
    average.toFixed(2) + " V.";
  }
@@ -578,14 +690,14 @@ function updatePoint(){
  const vin = inputAt(angle,s.A);
  const result = calculate(vin,s);
 
- $("angleLabel").textContent = angle + "&deg;";
- $("angleRead").textContent = angle + "&deg;";
+ $("angleLabel").textContent = angle + "°";
+ $("angleRead").textContent = angle + "°";
  $("vinRead").textContent = vin.toFixed(2) + " V";
  $("voutRead").textContent = result.out.toFixed(2) + " V";
 
  $("diodeState").textContent = result.on
-  ? "Diode condition: ON â€” output follows input"
-  : "Diode condition: OFF â€” output is at the bias level";
+  ? "Diode condition: ON — output follows input"
+  : "Diode condition: OFF — output is at the clip level";
 
  $("diodeState").style.color =
   result.on ? "#b6ff4a" : "#ff8299";
@@ -650,7 +762,7 @@ function drawScope(){
   if(d%45===0){
    ctx.fillStyle = "#9aabc5";
    ctx.textAlign = "center";
-   ctx.fillText(d+"&deg;",x,h-25);
+   ctx.fillText(d+"°",x,h-25);
   }
  }
 
@@ -684,7 +796,7 @@ function drawScope(){
  drawTrace(v=>v,"#00d9ff");
  drawTrace(v=>calculate(v,s).out,"#b6ff4a");
 
- // Output clip level.
+ // Output clip level
  const clipY = mid-s.clipLevel*scale;
 
  if(clipY>=top && clipY<=h-bottom){
@@ -708,6 +820,7 @@ function drawScope(){
    w-right-5,
    Math.max(top+15,clipY-9)
   );
+
   ctx.restore();
  }
 
@@ -757,7 +870,7 @@ function drawScope(){
  ctx.fillText("OUTPUT",left+90,25);
 
  ctx.fillStyle = "#ffd166";
- ctx.fillText("CURSOR "+angle+"&deg;",left+190,25);
+ ctx.fillText("CURSOR "+angle+"°",left+190,25);
 
  ctx.fillStyle = "#9aabc5";
  ctx.textAlign = "center";
@@ -790,7 +903,7 @@ function makeTable(){
   const outputCell = document.createElement("td");
   const stateCell = document.createElement("td");
 
-  angleCell.textContent = deg+"&deg;";
+  angleCell.textContent = deg+"°";
   inputCell.textContent = vin.toFixed(2);
   outputCell.textContent = result.out.toFixed(2);
   stateCell.textContent = result.on ? "ON" : "OFF";
@@ -831,5 +944,3 @@ update();
 
 </body>
 </html>
-
-
