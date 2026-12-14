@@ -165,17 +165,17 @@ Yellow: AC input. Green: DC output. The output increases progressively through s
 </div>
 
 <div class="control">
-<label>Capacitor C1: <span class="value" id="c1Val">100 ÂµF</span></label>
+<label>Capacitor C1: <span class="value" id="c1Val">100 µF</span></label>
 <input id="c1" type="range" min="10" max="1000" step="10" value="100">
 </div>
 
 <div class="control">
-<label>Capacitor C2: <span class="value" id="c2Val">100 ÂµF</span></label>
+<label>Capacitor C2: <span class="value" id="c2Val">100 µF</span></label>
 <input id="c2" type="range" min="10" max="1000" step="10" value="100">
 </div>
 
 <div class="control">
-<label>Capacitor C3: <span class="value" id="c3Val">100 ÂµF</span></label>
+<label>Capacitor C3: <span class="value" id="c3Val">100 µF</span></label>
 <input id="c3" type="range" min="10" max="1000" step="10" value="100">
 </div>
 
@@ -278,9 +278,9 @@ function getSettings(){
 function updateLabels(s){
  document.getElementById("ampVal").textContent=s.Vm+" V";
  document.getElementById("freqVal").textContent=s.f+" Hz";
- document.getElementById("c1Val").textContent=s.C1+" ÂµF";
- document.getElementById("c2Val").textContent=s.C2+" ÂµF";
- document.getElementById("c3Val").textContent=s.C3+" ÂµF";
+ document.getElementById("c1Val").textContent=s.C1+" µF";
+ document.getElementById("c2Val").textContent=s.C2+" µF";
+ document.getElementById("c3Val").textContent=s.C3+" µF";
  document.getElementById("dropVal").textContent=s.Vd.toFixed(1)+" V";
  document.getElementById("inputLabel").textContent=s.Vm+" V peak";
 }
@@ -424,10 +424,10 @@ function drawGraph(s){
  ctx.textAlign="left";
  ctx.font="13px Arial";
  ctx.fillStyle="#ffcc55";
- ctx.fillText("â” AC input",left+5,23);
+ ctx.fillText(" ” AC input",left+5,23);
 
  ctx.fillStyle="#b6ff4a";
- ctx.fillText("â” Tripler DC output",left+130,23);
+ ctx.fillText(" ” Tripler DC output",left+130,23);
 
  ctx.fillStyle="#f3f6ff";
  ctx.textAlign="center";
@@ -450,11 +450,11 @@ function updateTable(s){
   ["C3 charging voltage","Vm &minus; 2Vd",s.vC3,"V"],
   ["Ideal tripler output","3 &times; Vm",s.ideal,"V"],
   ["Practical output","3Vm &minus; 3Vd",s.vOut,"V"],
-  ["C1 stored charge","C1 &times; VC1",q1*1000000,"ÂµC"],
-  ["C2 stored charge","C2 &times; VC2",q2*1000000,"ÂµC"],
-  ["C3 stored charge","C3 &times; VC3",q3*1000000,"ÂµC"],
-  ["Equivalent capacitance","1/(1/C1 + 1/C2 + 1/C3)",s.Ceq,"ÂµF"],
-  ["Stored energy estimate","Â½ &times; Ceq &times; Vout&sup2;",s.storedEnergy*1000,"mJ"]
+  ["C1 stored charge","C1 &times; VC1",q1*1000000," µC"],
+  ["C2 stored charge","C2 &times; VC2",q2*1000000," µC"],
+  ["C3 stored charge","C3 &times; VC3",q3*1000000," µC"],
+  ["Equivalent capacitance","1/(1/C1 + 1/C2 + 1/C3)",s.Ceq,"µF"],
+  ["Stored energy estimate"," ½ &times; Ceq &times; Vout&sup2;",s.storedEnergy*1000,"mJ"]
  ];
 
  const tbody=document.getElementById("tableBody");

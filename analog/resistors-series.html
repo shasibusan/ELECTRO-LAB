@@ -197,17 +197,17 @@ svg {width:100%;height:auto;}
 </div>
 
 <div>
-<label>R1 Resistance (&Omega;)</label>
+<label>R1 Resistance (Ω;)</label>
 <input type="number" id="r1" min="10" max="5000" value="100">
 </div>
 
 <div>
-<label>R2 Resistance (&Omega;)</label>
+<label>R2 Resistance (Ω;)</label>
 <input type="number" id="r2" min="10" max="5000" value="200">
 </div>
 
 <div>
-<label>R3 Resistance (&Omega;)</label>
+<label>R3 Resistance (Ω;)</label>
 <input type="number" id="r3" min="10" max="5000" value="300">
 </div>
 
@@ -218,7 +218,7 @@ svg {width:100%;height:auto;}
 <h2>Live Calculations</h2>
 
 <div class="grid">
-<div class="reading">Total Resistance: <b id="rt">600 &Omega;</b></div>
+<div class="reading">Total Resistance: <b id="rt">600 Ω;</b></div>
 <div class="reading">Resistor Voltage: <b id="vr">10 V</b></div>
 <div class="reading">LED Voltage: <b id="vled">2 V</b></div>
 <div class="reading">Circuit Current: <b id="i">16.67 mA</b></div>
@@ -279,7 +279,7 @@ function calculate() {
     const ledOn = I > 0;
     const fmt = n => Number(n.toFixed(3));
 
-    document.getElementById("rt").textContent = Rt + " &Omega;";
+    document.getElementById("rt").textContent = Rt + " Ω;";
     document.getElementById("vr").textContent = fmt(I * Rt) + " V";
     document.getElementById("vled").textContent = ledOn ? Vf + " V" : "0 V";
 

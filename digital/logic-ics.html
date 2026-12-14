@@ -145,9 +145,52 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
-  </style>
+      /* Appended two-variable lab styles */
+    #two-variable-lab { margin: 0 auto 48px; padding-top: 28px; border-bottom: 2px solid var(--line); }
+    #two-variable-lab .two-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    #two-variable-lab .kmap { display: grid; grid-template-columns: 58px 1fr; max-width: 350px; margin: 12px auto; }
+    #two-variable-lab .kaxis { display: grid; grid-template-rows: 28px 64px 64px; align-items: center; justify-items: center; color: var(--muted); }
+    #two-variable-lab .kcols { display: grid; grid-template-columns: 1fr 1fr; height: 28px; align-items: center; text-align: center; color: var(--muted); }
+    #two-variable-lab .kcells { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 64px 64px; border: 1px solid #35515e; border-radius: 10px; overflow: hidden; }
+    #two-variable-lab .kcell { position: relative; display: grid; place-items: center; border-right: 1px solid #35515e; border-bottom: 1px solid #35515e; background: #11232d; color: var(--muted); font: 800 1.1rem ui-monospace,monospace; }
+    #two-variable-lab .kcell:nth-child(2n) { border-right: 0; } #two-variable-lab .kcell:nth-last-child(-n+2) { border-bottom: 0; }
+    #two-variable-lab .kcell.one { background: rgba(84,230,208,.14); color: var(--cyan); }
+    #two-variable-lab .kcell small { position: absolute; left: 6px; top: 4px; color: #728c95; font-size: .62rem; font-weight: 500; }
+    #two-variable-lab .inputs { display: flex; gap: 18px; margin-top: 14px; color: var(--text); }
+    #two-variable-lab .inputs label { display: flex; align-items: center; gap: 7px; }
+    #two-variable-lab input { accent-color: var(--cyan); }
+    #two-variable-lab .result { margin-top: 12px; color: var(--lime); font: 800 1.15rem ui-monospace,monospace; }
+    #two-variable-lab svg { display: block; width: 100%; min-width: 300px; height: auto; }
+    #two-variable-lab svg text { fill: #bcd0d3; font: 12px ui-monospace,monospace; }
+    #two-variable-lab svg .wire { fill: none; stroke: #91aeb4; stroke-width: 1.7; }
+    #two-variable-lab svg .gate { fill: #102731; stroke: var(--cyan); stroke-width: 1.8; }
+    #two-variable-lab svg .label { fill: var(--cyan); font-size: 10px; font-weight: 800; }
+    #two-variable-lab svg .out { fill: var(--lime); font-weight: 800; }
+    @media(max-width:760px){#two-variable-lab .two-grid{grid-template-columns:1fr;}}</style>
 </head>
 <body>
+  <section id="two-variable-lab" class="shell" aria-labelledby="two-title">
+    <div class="eyebrow">Digital logic · interactive bench</div>
+    <h1 id="two-title">2-variable Karnaugh map</h1>
+    <p class="intro">Set the output values in the truth table. The K-map, simplified expression, circuit, and live output update automatically.</p>
+    <div class="two-grid" style="margin-top:20px">
+      <article class="panel">
+        <div class="panel-heading"><div><h2>Truth table</h2><p>Click an output value to toggle it.</p></div><span class="section-index">01 / INPUT</span></div>
+        <div class="table-wrap"><table aria-label="Two-variable truth table"><thead><tr><th>A</th><th>B</th><th>Minterm</th><th>Y</th></tr></thead><tbody id="two-rows"></tbody></table></div>
+        <div class="inputs"><label><input id="sw-a" type="checkbox"> A = <span id="state-a">0</span></label><label><input id="sw-b" type="checkbox"> B = <span id="state-b">0</span></label></div>
+        <div class="result" role="status" aria-live="polite">Output Y = <span id="live-y">0</span></div>
+      </article>
+      <article class="panel">
+        <div class="panel-heading"><div><h2>Karnaugh map</h2><p>Rows are A; columns are B.</p></div><span class="section-index">02 / MAP</span></div>
+        <div class="kmap" role="group" aria-label="Two-variable K-map"><div class="kaxis"><span>A \ B</span><span>A = 0</span><span>A = 1</span></div><div><div class="kcols"><span>0</span><span>1</span></div><div id="two-cells" class="kcells"></div></div></div>
+      </article>
+    </div>
+    <div class="two-grid" style="margin-top:18px">
+      <article class="panel"><div class="panel-heading"><div><h2>Simplified function</h2><p>Minimal sum-of-products from the K-map.</p></div><span class="section-index">03 / SOLVE</span></div><div class="expression-box"><div class="expression-label">Minterms</div><p id="two-minterms" class="expression-value minterm-value"></p><div class="expression-label">Simplified expression</div><p id="two-expression" class="expression-value"></p></div><p id="two-groups" class="truth-note"></p></article>
+      <article class="panel"><div class="panel-heading"><div><h2>Logic circuit</h2><p>Generated from the simplified expression.</p></div><span class="section-index">04 / CIRCUIT</span></div><div class="circuit-frame"><svg id="two-circuit" viewBox="0 0 520 150" role="img" aria-label="Circuit for the two-variable function" xmlns="http://www.w3.org/2000/svg"></svg></div></article>
+    </div>
+    <div class="actions"><button id="two-reset" class="reset-button" type="button">Reset 2-variable outputs</button></div>
+  </section>
   <main class="shell">
     <header>
       <div>
@@ -594,5 +637,20 @@
     updateSwitchLabels();
     render();
   </script>
+<script>
+(() => {
+  "use strict";
+  const y = [0,0,0,0], body = document.getElementById("two-rows"), cells = document.getElementById("two-cells");
+  const term = (mask,value) => { if (!mask) return "1"; return [[2,"A"],[1,"B"]].filter(([b])=>mask&b).map(([b,n])=>value&b?n:`${n}'`).join(""); };
+  function groups(){
+    const ones=y.flatMap((v,n)=>v?[n]:[]); if(!ones.length)return [];
+    const candidates=[]; for(let mask=0;mask<4;mask++)for(let value=0;value<4;value++){if(value&~mask)continue;const ms=[0,1,2,3].filter(n=>(n&mask)===value);if(ms.length&&ms.every(n=>y[n]))candidates.push({mask,value,ms});}
+    let best=null; function search(covered,chosen){if(ones.every(n=>covered.has(n))){const score=[chosen.length,chosen.reduce((s,g)=>s+((g.mask&1?1:0)+(g.mask&2?1:0)),0)];if(!best||score[0]<best.score[0]||(score[0]===best.score[0]&&score[1]<best.score[1]))best={chosen,score};return;}if(best&&chosen.length>=best.score[0])return;const n=ones.find(k=>!covered.has(k));for(const g of candidates.filter(g=>g.ms.includes(n))){const next=new Set(covered);g.ms.forEach(k=>next.add(k));search(next,[...chosen,g]);}} search(new Set(),[]);return best?.chosen||[];
+  }
+  function drawCircuit(gs){const svg=document.getElementById("two-circuit");if(!gs.length){svg.innerHTML='<text x="24" y="54">Y = 0</text>';return;}if(gs.length===1&&gs[0].mask===0){svg.innerHTML='<text x="24" y="54">1</text><path class="wire" d="M35 50 H455"/><text class="out" x="466" y="54">Y</text>';return;}let s="";const rows=gs.map((g,i)=>({g,y:gs.length===1?70:38+i*58}));rows.forEach(({g,y:py})=>{const literals=[[2,"A"],[1,"B"]].filter(([b])=>g.mask&b).map(([b,n])=>g.value&b?n:`${n}'`);if(literals.length===1)s+=`<text x="20" y="${py+4}">${literals[0]}</text><path class="wire" d="M52 ${py} H390"/>`;else s+=`<text x="16" y="${py+4}">${literals.join(" · ")}</text><path class="wire" d="M92 ${py} H170"/><path class="gate" d="M170 ${py-17} H190 Q220 ${py} 190 ${py+17} H170 Z"/><text class="label" x="175" y="${py+4}">AND</text><path class="wire" d="M190 ${py} H390"/>`;});if(rows.length>1){const mid=(rows[0].y+rows.at(-1).y)/2;rows.forEach(({y:py})=>s+=`<path class="wire" d="M390 ${py} H414 L430 ${mid}"/>`);s+=`<path class="gate" d="M430 ${rows[0].y-17} Q450 ${mid} 430 ${rows.at(-1).y+17} Q467 ${mid} 480 ${mid} Q467 ${rows[0].y-17} 430 ${rows[0].y-17} Z"/><text class="label" x="438" y="${mid+4}">OR</text><path class="wire" d="M480 ${mid} H500"/><text class="out" x="501" y="${mid+4}">Y</text>`;svg.setAttribute("viewBox",`0 0 520 ${Math.max(110,rows.at(-1).y+40)}`);}else s+='<text class="out" x="400" y="74">Y</text>';svg.innerHTML=s;}
+  function render(){body.replaceChildren();cells.replaceChildren();for(let n=0;n<4;n++){const a=n>>1,b=n&1,tr=document.createElement("tr");tr.innerHTML=`<td>${a}</td><td>${b}</td><td>m<sub>${n}</sub></td>`;const td=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.className="toggle";btn.textContent=y[n];btn.setAttribute("aria-pressed",y[n]?"true":"false");btn.setAttribute("aria-label",`A ${a}, B ${b}, output ${y[n]}; click to toggle`);btn.onclick=()=>{y[n]^=1;render();};td.append(btn);tr.append(td);body.append(tr);const cell=document.createElement("div");cell.className=`kcell${y[n]?" one":""}`;cell.setAttribute("aria-label",`A ${a}, B ${b}, minterm ${n}, Y ${y[n]}`);cell.innerHTML=`<small>m${n}</small>${y[n]}`;cells.append(cell);}const gs=groups(),ones=y.flatMap((v,n)=>v?[n]:[]);document.getElementById("two-minterms").textContent=`Y(A, B) = Σm(${ones.length?ones.join(", "):"∅"})`;document.getElementById("two-expression").textContent=gs.length?`Y = ${gs.map(g=>term(g.mask,g.value)).join(" + ")}`:"Y = 0";document.getElementById("two-groups").textContent=gs.length?`K-map groups: ${gs.map(g=>`${term(g.mask,g.value)} covers ${g.ms.map(n=>`m${n}`).join(", ")}`).join("; ")}`:"No 1 outputs to group; the function is constantly 0.";drawCircuit(gs);const a=Number(document.getElementById("sw-a").checked),b=Number(document.getElementById("sw-b").checked);document.getElementById("state-a").textContent=a;document.getElementById("state-b").textContent=b;document.getElementById("live-y").textContent=y[(a<<1)|b];}
+  document.getElementById("sw-a").addEventListener("change",render);document.getElementById("sw-b").addEventListener("change",render);document.getElementById("two-reset").addEventListener("click",()=>{y.fill(0);render();});render();
+})();
+</script>
 </body>
 </html>

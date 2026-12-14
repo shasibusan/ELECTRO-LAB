@@ -146,12 +146,12 @@ C1 is in series with the AC input. D1 clamps the junction during the negative ha
 </div>
 
 <div class="control">
-<label>Capacitor C1: <span class="value" id="c1Val">100 ÂµF</span></label>
+<label>Capacitor C1: <span class="value" id="c1Val">100 µF</span></label>
 <input id="c1" type="range" min="10" max="1000" step="10" value="100">
 </div>
 
 <div class="control">
-<label>Capacitor C2: <span class="value" id="c2Val">100 ÂµF</span></label>
+<label>Capacitor C2: <span class="value" id="c2Val">100 µF</span></label>
 <input id="c2" type="range" min="10" max="1000" step="10" value="100">
 </div>
 
@@ -253,8 +253,8 @@ function getSettings(){
 function updateLabels(s){
  document.getElementById("ampVal").textContent=s.Vm+" V";
  document.getElementById("freqVal").textContent=s.f+" Hz";
- document.getElementById("c1Val").textContent=s.C1+" ÂµF";
- document.getElementById("c2Val").textContent=s.C2+" ÂµF";
+ document.getElementById("c1Val").textContent=s.C1+" µF";
+ document.getElementById("c2Val").textContent=s.C2+" µF";
  document.getElementById("dropVal").textContent=s.Vd.toFixed(1)+" V";
  document.getElementById("inputLabel").textContent=s.Vm+" V peak";
 }
@@ -440,9 +440,9 @@ function updateTable(s){
   ["C1 charging voltage","Vm &minus; Vd",s.vC1,"V"],
   ["D2 charging peak","2Vm &minus; Vd",2*s.Vm-s.Vd,"V"],
   ["C2 output voltage","2Vm &minus; 2Vd",s.vOut,"V"],
-  ["C1 stored charge","C1 &times; VC1",q1*1000000,"ÂµC"],
-  ["C2 stored charge","C2 &times; Vout",q2*1000000,"ÂµC"],
-  ["C2 stored energy","Â½ &times; C2 &times; Vout&sup2;",s.storedEnergy*1000,"mJ"]
+  ["C1 stored charge","C1 &times; VC1",q1*1000000," µC"],
+  ["C2 stored charge","C2 &times; Vout",q2*1000000," µC"],
+  ["C2 stored energy"," ½ &times; C2 &times; Vout&sup2;",s.storedEnergy*1000,"mJ"]
  ];
 
  const tbody=document.getElementById("tableBody");
